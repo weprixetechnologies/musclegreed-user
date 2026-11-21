@@ -46,11 +46,9 @@ export default function MemberLoginModal({ isOpen, onClose }) {
     setError("");
 
     try {
-      const apiHost = typeof window !== "undefined" && window.location.hostname
-        ? `http://${window.location.hostname}:5672`
-        : "http://localhost:5672";
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5672/api";
 
-      const res = await fetch(`${apiHost}/api/member/login`, {
+      const res = await fetch(`${apiUrl}/member/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, password }),
