@@ -82,7 +82,7 @@ export default function RenewMembershipModal({
 
   const fetchPaymentSettings = async () => {
     try {
-      const res = await fetch("http://localhost:5672/api/payment-settings");
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/payment-settings");
       const json = await res.json();
       if (json.success && json.data) {
         setPaymentSettings(json.data);
@@ -102,7 +102,7 @@ export default function RenewMembershipModal({
     setLoadingLookup(true);
     setLookupError("");
     try {
-      const res = await fetch(`http://localhost:5672/api/memberships/lookup/${encodeURIComponent(cleanId)}`);
+      const res = await fetch(`https://musclegreedbackend.weprixe.in/api/memberships/lookup/${encodeURIComponent(cleanId)}`);
       const data = await res.json();
       if (!res.ok || !data.success) {
         throw new Error(data.message || "Membership ID not found.");
@@ -143,7 +143,7 @@ export default function RenewMembershipModal({
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://localhost:5672/api/upload-proof", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/upload-proof", {
         method: "POST",
         body: formData,
       });
@@ -178,7 +178,7 @@ export default function RenewMembershipModal({
     setSubmissionError("");
 
     try {
-      const res = await fetch("http://localhost:5672/api/memberships/renew", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/memberships/renew", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

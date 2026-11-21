@@ -124,7 +124,7 @@ export default function EnrollmentModal({
   const fetchPaymentSettings = async () => {
     setPaymentLoading(true);
     try {
-      const res = await fetch("http://localhost:5672/api/payment-settings");
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/payment-settings");
       const json = await res.json();
       if (json.success && json.data) {
         setPaymentSettings(json.data);
@@ -147,7 +147,7 @@ export default function EnrollmentModal({
     setPhoneChecking(true);
     try {
       const formattedPhone = rawPhone.startsWith("+") ? rawPhone : `${countryCode}${rawPhone.trim()}`;
-      const res = await fetch("http://localhost:5672/api/member/check-phone", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/member/check-phone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: formattedPhone }),
@@ -195,7 +195,7 @@ export default function EnrollmentModal({
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://localhost:5672/api/upload-proof", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/upload-proof", {
         method: "POST",
         body: formData,
       });
@@ -248,7 +248,7 @@ export default function EnrollmentModal({
     const fullPhone = phoneNumber.startsWith("+") ? phoneNumber.trim() : `${countryCode}${phoneNumber.trim()}`;
 
     try {
-      const res = await fetch("http://localhost:5672/api/subscriptions/enroll", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/subscriptions/enroll", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

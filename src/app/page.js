@@ -7,7 +7,7 @@ import { defaultHomepageData } from "@/data/defaultHomepageData";
 
 // ISR: Fetches from backend /api/homepage with 60-second revalidation
 async function getHomepageData() {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5672/api";
+  const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://musclegreedbackend.weprixe.in/api";
   try {
     const res = await fetch(`${apiUrl}/homepage`, {
       next: { revalidate: 60 },

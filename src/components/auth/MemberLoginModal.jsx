@@ -46,7 +46,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
     setError("");
 
     try {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5672/api";
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "https://musclegreedbackend.weprixe.in/api";
 
       const res = await fetch(`${apiUrl}/member/login`, {
         method: "POST",

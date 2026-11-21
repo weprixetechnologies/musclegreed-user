@@ -13,7 +13,7 @@ export const metadata = {
 
 async function getSubscriptionsData() {
   try {
-    const res = await fetch('http://localhost:5672/api/subscriptions', {
+    const res = await fetch('https://musclegreedbackend.weprixe.in/api/subscriptions', {
       next: { revalidate: 60 },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -27,7 +27,7 @@ async function getSubscriptionsData() {
 
 async function getServicesData() {
   try {
-    const res = await fetch('http://localhost:5672/api/services', {
+    const res = await fetch('https://musclegreedbackend.weprixe.in/api/services', {
       next: { revalidate: 60 },
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

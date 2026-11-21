@@ -48,7 +48,7 @@ export default function MemberDashboardPage() {
     setLoadingMemberships(true);
     setError("");
     try {
-      const res = await fetch("http://localhost:5672/api/member/memberships", {
+      const res = await fetch("https://musclegreedbackend.weprixe.in/api/member/memberships", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
