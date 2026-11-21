@@ -9,7 +9,7 @@ const nextConfig = {
       },
     ],
   },
-  allowedDevOrigins: ['localhost'],
+  allowedDevOrigins: ['localhost', 'musclegreedbackend.weprixe.in', 'adminmuscle.weprixe.in'],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
