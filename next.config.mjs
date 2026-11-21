@@ -1,6 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**.b-cdn.net',
+      },
+    ],
+  },
+  allowedDevOrigins: ['localhost'],
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
