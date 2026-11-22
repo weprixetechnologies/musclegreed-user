@@ -206,30 +206,31 @@ export default function RenewMembershipModal({
     }
   };
 
-  if (!isOpen || !mounted) return null;
+  if (!mounted) return null;
 
-  const modalContent = (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-[99999] overflow-y-auto select-none">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={isSubmitting ? null : onClose}
-          className="fixed inset-0 bg-black/85 backdrop-blur-md"
-        />
-
-        {/* Scrollable alignment wrapper */}
-        <div className="flex min-h-full items-center justify-center p-3 sm:p-5 py-8 sm:py-12">
-          {/* Modal Container */}
+      {isOpen && (
+        <div className="fixed inset-0 z-[99999] overflow-y-auto select-none">
+          {/* Backdrop */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 15 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 15 }}
-            transition={{ type: "spring", stiffness: 380, damping: 28 }}
-            className="relative w-full max-w-[560px] bg-[#0c0c10] border border-white/15 rounded-[16px] shadow-[0_25px_70px_rgba(0,0,0,0.95)] z-10 text-white p-5 sm:p-7 my-auto"
-          >
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={isSubmitting ? null : onClose}
+            className="fixed inset-0 bg-black/85 backdrop-blur-md"
+          />
+
+          {/* Scrollable alignment wrapper */}
+          <div className="flex min-h-full items-center justify-center p-3 sm:p-5 py-8 sm:py-12">
+            {/* Modal Container */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 15 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 15 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              className="relative w-full max-w-[560px] bg-gradient-to-b from-[#14141e] via-[#0c0c12] to-[#08080c] border border-white/15 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 text-white p-5 sm:p-7 my-auto"
+            >
             {/* Top Edge Glow */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
 
@@ -721,8 +722,8 @@ export default function RenewMembershipModal({
           </motion.div>
         </div>
       </div>
-    </AnimatePresence>
+      )}
+    </AnimatePresence>,
+    document.body
   );
-
-  return createPortal(modalContent, document.body);
 }
