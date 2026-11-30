@@ -13,6 +13,7 @@ import {
   ChevronRight,
   ArrowLeft,
   Upload,
+  Loader2,
   Copy,
   Check,
   AlertCircle,
@@ -24,6 +25,7 @@ import {
   PhoneCall,
   FileText,
 } from "lucide-react";
+import { convertImageToAvifOrWebp } from "@/lib/imageConverter";
 
 export default function RenewMembershipModal({
   isOpen,
@@ -49,7 +51,8 @@ export default function RenewMembershipModal({
   const [screenshotFile, setScreenshotFile] = useState(null);
   const [screenshotPreview, setScreenshotPreview] = useState("");
   const [screenshotUrl, setScreenshotUrl] = useState("");
-  const [uploadingImage, setUploadingImage] = useState(false);
+  const [uploadPhase, setUploadPhase] = useState(null); // 'converting' | 'uploading' | null
+  const uploadingImage = !!uploadPhase;
   const [utrNumber, setUtrNumber] = useState("");
   const [copiedUpi, setCopiedUpi] = useState(false);
 
@@ -138,11 +141,20 @@ export default function RenewMembershipModal({
     setScreenshotPreview(URL.createObjectURL(file));
     setSubmissionError("");
 
-    setUploadingImage(true);
-    const formData = new FormData();
-    formData.append("file", file);
+    setUploadPhase("converting");
 
     try {
+      // 1. Convert to AVIF (fallback WebP)
+      let fileToUpload = file;
+      if (file.type && file.type.startsWith("image/")) {
+        fileToUpload = await convertImageToAvifOrWebp(file);
+      }
+
+      // 2. Upload converted file
+      setUploadPhase("uploading");
+      const formData = new FormData();
+      formData.append("file", fileToUpload);
+
       const res = await fetch("https://musclegreedbackend.weprixe.in/api/upload-proof", {
         method: "POST",
         body: formData,
@@ -155,7 +167,7 @@ export default function RenewMembershipModal({
     } catch (err) {
       setSubmissionError("Screenshot upload failed. Please try again.");
     } finally {
-      setUploadingImage(false);
+      setUploadPhase(null);
     }
   };
 
@@ -533,9 +545,12 @@ export default function RenewMembershipModal({
                           className="w-12 h-12 object-cover rounded-md border border-white/20"
                         />
                         <div className="text-left text-xs">
-                          <div className="font-semibold text-white flex items-center gap-1">
-                            {uploadingImage ? (
-                              <span className="text-amber-400">Uploading proof...</span>
+                          <div className="font-semibold text-white flex items-center gap-1.5">
+                            {uploadPhase ? (
+                              <span className="text-amber-400 flex items-center gap-1.5">
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <span>{uploadPhase === 'converting' ? 'Converting Image...' : 'Uploading Image...'}</span>
+                              </span>
                             ) : (
                               <>
                                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
@@ -548,9 +563,20 @@ export default function RenewMembershipModal({
                       </div>
                     ) : (
                       <div className="flex flex-col items-center">
-                        <Upload className="w-6 h-6 text-white/40 mb-1" />
-                        <span className="text-xs text-white/80 font-medium">Click or drag receipt screenshot</span>
-                        <span className="text-[10px] text-white/40 mt-0.5">PNG, JPG, or WebP up to 15MB</span>
+                        {uploadPhase ? (
+                          <>
+                            <Loader2 className="w-6 h-6 text-amber-400 animate-spin mb-1" />
+                            <span className="text-xs text-amber-400 font-medium">
+                              {uploadPhase === 'converting' ? 'Converting Image...' : 'Uploading Image...'}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <Upload className="w-6 h-6 text-white/40 mb-1" />
+                            <span className="text-xs text-white/80 font-medium">Click or drag receipt screenshot</span>
+                            <span className="text-[10px] text-white/40 mt-0.5">PNG, JPG, or WebP up to 15MB</span>
+                          </>
+                        )}
                       </div>
                     )}
                   </div>
@@ -590,6 +616,11 @@ export default function RenewMembershipModal({
                       <>
                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                         <span>SUBMITTING FOR REVIEW...</span>
+                      </>
+                    ) : uploadPhase ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin text-white" />
+                        <span>{uploadPhase === 'converting' ? 'CONVERTING IMAGE...' : 'UPLOADING IMAGE...'}</span>
                       </>
                     ) : (
                       <>
