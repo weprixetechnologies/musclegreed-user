@@ -39,7 +39,7 @@ export default function ServiceDropdownCard({
     <div
       className={`w-full rounded-[14px] transition-all duration-300 border ${
         isOpen
-          ? "bg-[#0d0d12] border-[#FF1018]/50 shadow-[0_15px_45px_rgba(255,16,24,0.12)]"
+          ? "bg-[#0d0d12] border-[var(--brand-primary,#FF1018)]/50 shadow-[0_15px_45px_rgba(255,16,24,0.12)]"
           : "bg-[#0a0a0d] border-white/10 hover:border-white/20 hover:bg-[#0e0e13]"
       } overflow-hidden select-none`}
     >
@@ -51,7 +51,7 @@ export default function ServiceDropdownCard({
         {/* Left: Number + Thumbnail + Title + Tags */}
         <div className="flex items-center gap-3.5 sm:gap-5 flex-1 min-w-0">
           {/* Index Number */}
-          <span className="font-mono text-base sm:text-lg font-black text-[#FF1018]/80 shrink-0">
+          <span className="font-mono text-base sm:text-lg font-black text-[var(--brand-primary,#FF1018)]/80 shrink-0">
             {service.number || "01"}
           </span>
 
@@ -78,7 +78,7 @@ export default function ServiceDropdownCard({
                 <span
                   className={`text-[9px] font-extrabold uppercase px-2 py-0.5 rounded-full shrink-0 ${
                     service.badgeColor === "red"
-                      ? "bg-[#FF1018]/15 text-[#FF1018] border border-[#FF1018]/30"
+                      ? "bg-[var(--brand-primary,#FF1018)]/15 text-[var(--brand-primary,#FF1018)] border border-[var(--brand-primary,#FF1018)]/30"
                       : service.badgeColor === "amber"
                       ? "bg-amber-500/15 text-amber-400 border border-amber-500/30"
                       : "bg-blue-500/15 text-blue-400 border border-blue-500/30"
@@ -96,7 +96,7 @@ export default function ServiceDropdownCard({
             {/* Quick Meta Pills (Curriculum Count & Features Count) */}
             <div className="flex items-center gap-3 mt-1.5 text-[11px] text-white/50">
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3 h-3 text-[#FF1018]" />
+                <Sparkles className="w-3 h-3 text-[var(--brand-primary,#FF1018)]" />
                 {curriculumList.length} Core Modules
               </span>
               <span className="hidden sm:inline-block">•</span>
@@ -129,7 +129,7 @@ export default function ServiceDropdownCard({
               e.stopPropagation();
               onEnroll(service);
             }}
-            className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[6px] bg-[#FF1018] hover:bg-[#ff262e] active:scale-95 text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-[0_4px_15px_rgba(255,16,24,0.35)] cursor-pointer transition-all shrink-0"
+            className="px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff262e] active:scale-95 text-white font-extrabold text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-[0_4px_15px_rgba(255,16,24,0.35)] cursor-pointer transition-all shrink-0"
           >
             <span>ENROL NOW</span>
             <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -191,7 +191,7 @@ export default function ServiceDropdownCard({
                     {/* Lead Coach Overlay (if available) */}
                     {service.trainer && (
                       <div className="absolute bottom-3 left-3 right-3 text-left">
-                        <div className="text-[10px] uppercase font-bold text-[#FF1018] tracking-wider">
+                        <div className="text-[10px] uppercase font-bold text-[var(--brand-primary,#FF1018)] tracking-wider">
                           Head Discipline Coach
                         </div>
                         <div className="text-sm font-extrabold text-white">
@@ -204,7 +204,7 @@ export default function ServiceDropdownCard({
                   {/* SERVICE PRICE AS LIST ITEMS */}
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-1.5 text-white/70 text-xs font-black uppercase tracking-wider">
-                      <Tag className="w-3.5 h-3.5 text-[#FF1018]" />
+                      <Tag className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                       <span>Service Pricing Options</span>
                     </div>
 
@@ -212,7 +212,7 @@ export default function ServiceDropdownCard({
                       {priceList.map((tier, idx) => (
                         <div
                           key={idx}
-                          className="p-3 rounded-[8px] bg-[#141419] border border-white/10 flex items-center justify-between gap-3 hover:border-[#FF1018]/40 transition-colors"
+                          className="p-3 rounded-[8px] bg-[#141419] border border-white/10 flex items-center justify-between gap-3 hover:border-[var(--brand-primary,#FF1018)]/40 transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-black text-white truncate uppercase">
@@ -224,7 +224,7 @@ export default function ServiceDropdownCard({
                               </div>
                             )}
                           </div>
-                          <div className="text-sm font-black text-[#FF1018] shrink-0 font-mono">
+                          <div className="text-sm font-black text-[var(--brand-primary,#FF1018)] shrink-0 font-mono">
                             {tier.price}
                           </div>
                         </div>
@@ -240,7 +240,7 @@ export default function ServiceDropdownCard({
                   {/* Equipment / Hardware Note (if present) */}
                   {service.equipment && (
                     <div className="p-3 rounded-[8px] bg-[#121217] border border-white/5 flex items-start gap-2.5">
-                      <Dumbbell className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                      <Dumbbell className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                       <div className="text-[11px] text-white/70 leading-relaxed">
                         <strong className="text-white">Hardware:</strong> {service.equipment}
                       </div>
@@ -254,7 +254,7 @@ export default function ServiceDropdownCard({
                     {/* Tagline / Overview */}
                     {service.overview ? (
                       <div className="mb-5">
-                        <h4 className="text-xs uppercase font-extrabold text-[#FF1018] tracking-widest mb-1.5">
+                        <h4 className="text-xs uppercase font-extrabold text-[var(--brand-primary,#FF1018)] tracking-widest mb-1.5">
                           PROGRAM OVERVIEW
                         </h4>
                         <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
@@ -263,7 +263,7 @@ export default function ServiceDropdownCard({
                       </div>
                     ) : service.tagline ? (
                       <div className="mb-5">
-                        <h4 className="text-xs uppercase font-extrabold text-[#FF1018] tracking-widest mb-1.5">
+                        <h4 className="text-xs uppercase font-extrabold text-[var(--brand-primary,#FF1018)] tracking-widest mb-1.5">
                           DISCIPLINE OBJECTIVE
                         </h4>
                         <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
@@ -275,7 +275,7 @@ export default function ServiceDropdownCard({
                     {/* CORE CURRICULUM AS LIST ITEMS */}
                     <div className="mb-6">
                       <h4 className="text-xs uppercase font-extrabold text-white/90 tracking-wider mb-2.5 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-[#FF1018]" />
+                        <Sparkles className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                         Core Curriculum
                       </h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -284,7 +284,7 @@ export default function ServiceDropdownCard({
                             key={idx}
                             className="p-2.5 rounded-[6px] bg-[#121216] border border-white/5 flex items-center gap-2 text-xs text-white/90"
                           >
-                            <span className="w-5 h-5 rounded-full bg-white/10 text-[#FF1018] font-bold text-[10px] flex items-center justify-center shrink-0">
+                            <span className="w-5 h-5 rounded-full bg-white/10 text-[var(--brand-primary,#FF1018)] font-bold text-[10px] flex items-center justify-center shrink-0">
                               0{idx + 1}
                             </span>
                             <span className="font-medium text-[11px] sm:text-xs leading-snug">
@@ -306,7 +306,7 @@ export default function ServiceDropdownCard({
                             key={idx}
                             className="flex items-start gap-2.5 text-xs text-white/80"
                           >
-                            <div className="w-4 h-4 rounded-full bg-[#FF1018]/20 flex items-center justify-center text-[#FF1018] shrink-0 mt-0.5">
+                            <div className="w-4 h-4 rounded-full bg-[var(--brand-primary,#FF1018)]/20 flex items-center justify-center text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5">
                               <Check className="w-2.5 h-2.5 stroke-[3]" />
                             </div>
                             <span className="leading-tight">{feat}</span>
@@ -339,7 +339,7 @@ export default function ServiceDropdownCard({
                     <button
                       type="button"
                       onClick={() => onEnroll(service)}
-                      className="w-full sm:w-auto px-7 py-3 rounded-[6px] bg-[#FF1018] hover:bg-[#ff252d] active:scale-95 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.45)] transition-all cursor-pointer group shrink-0"
+                      className="w-full sm:w-auto px-7 py-3 rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] active:scale-95 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.45)] transition-all cursor-pointer group shrink-0"
                     >
                       <span>ENROL NOW</span>
                       <ArrowRight className="w-4 h-4 stroke-[3] transition-transform group-hover:translate-x-1" />

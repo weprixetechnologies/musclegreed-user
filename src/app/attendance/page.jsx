@@ -221,7 +221,7 @@ function MemberAttendanceContent() {
 
       {/* Atmospheric Ambient Glow */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-[140px]" />
+        <div className="absolute -top-[10%] left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-[140px]" />
         <div className="absolute top-[40%] right-[10%] w-[500px] h-[500px] bg-radial from-amber-500/10 via-transparent to-transparent blur-[160px]" />
       </div>
 
@@ -236,7 +236,7 @@ function MemberAttendanceContent() {
           className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-[#12121b]/95 via-[#0b0b10]/95 to-[#07070a]/95 border border-white/10 backdrop-blur-2xl shadow-2xl relative overflow-hidden mb-8"
         >
           {/* Top Edge Glow */}
-          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+          <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
             <div>
@@ -257,7 +257,7 @@ function MemberAttendanceContent() {
             <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
               <button
                 onClick={() => setScannerOpen(true)}
-                className="flex-1 md:flex-initial px-6 py-4 rounded-2xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] hover:from-[#ff2b32] hover:to-[#FF1018] text-white text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-[0_10px_35px_rgba(255,16,24,0.4)] hover:shadow-[0_12px_45px_rgba(255,16,24,0.6)] flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.02]"
+                className="flex-1 md:flex-initial px-6 py-4 rounded-2xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] hover:from-[#ff2b32] hover:to-[var(--brand-primary,#FF1018)] text-white text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-[0_10px_35px_rgba(255,16,24,0.4)] hover:shadow-[0_12px_45px_rgba(255,16,24,0.6)] flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.02]"
               >
                 <Camera className="w-5 h-5 animate-pulse" />
                 <span>OPEN SCANNER CAMERA</span>
@@ -325,7 +325,7 @@ function MemberAttendanceContent() {
 
             {directPunchError && (
               <div className="mt-4 p-3 rounded-xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{directPunchError}</span>
               </div>
             )}
@@ -358,7 +358,7 @@ function MemberAttendanceContent() {
             className="mb-8 p-6 sm:p-8 rounded-3xl bg-[#0c0c12]/90 border border-white/10 backdrop-blur-xl shadow-xl max-w-lg mx-auto"
           >
             <div className="text-center mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018] mx-auto mb-3">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)] mx-auto mb-3">
                 <User className="w-6 h-6" />
               </div>
               <h2 className="text-xl font-black uppercase text-white">
@@ -372,7 +372,7 @@ function MemberAttendanceContent() {
 
             {loginError && (
               <div className="mb-4 p-3 rounded-xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{loginError}</span>
               </div>
             )}
@@ -390,7 +390,7 @@ function MemberAttendanceContent() {
                     placeholder="+91 9876543210"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] transition-colors font-mono"
+                    className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] transition-colors font-mono"
                   />
                 </div>
               </div>
@@ -407,7 +407,7 @@ function MemberAttendanceContent() {
                     placeholder="••••••••"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] transition-colors"
+                    className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] transition-colors"
                   />
                 </div>
               </div>
@@ -415,7 +415,7 @@ function MemberAttendanceContent() {
               <button
                 type="submit"
                 disabled={loggingIn}
-                className="w-full py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 {loggingIn ? (
                   <>
@@ -441,7 +441,7 @@ function MemberAttendanceContent() {
             {/* Member Profile Bar */}
             <div className="p-4 sm:p-5 rounded-2xl bg-[#0c0c12] border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#FF1018] to-zinc-900 flex items-center justify-center text-white font-black text-xl">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--brand-primary,#FF1018)] to-zinc-900 flex items-center justify-center text-white font-black text-xl">
                   {member?.name ? member.name.charAt(0).toUpperCase() : "M"}
                 </div>
                 <div>
@@ -467,7 +467,7 @@ function MemberAttendanceContent() {
                 >
                   <RotateCcw
                     className={`w-3.5 h-3.5 ${
-                      loadingStatus ? "animate-spin text-[#FF1018]" : ""
+                      loadingStatus ? "animate-spin text-[var(--brand-primary,#FF1018)]" : ""
                     }`}
                   />
                   <span>REFRESH</span>
@@ -548,7 +548,7 @@ function MemberAttendanceContent() {
             {/* Error Display */}
             {statusError && (
               <div className="p-4 rounded-2xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-3">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{statusError}</span>
               </div>
             )}
@@ -560,7 +560,7 @@ function MemberAttendanceContent() {
               {/* Tab Selector */}
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5 flex-wrap gap-3">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#FF1018]" />
+                  <Clock className="w-5 h-5 text-[var(--brand-primary,#FF1018)]" />
                   <h3 className="text-base sm:text-lg font-black uppercase text-white">
                     MY ATTENDANCE LOGS
                   </h3>
@@ -571,7 +571,7 @@ function MemberAttendanceContent() {
                     onClick={() => setHistoryTab("today")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
                       historyTab === "today"
-                        ? "bg-[#FF1018] text-white"
+                        ? "bg-[var(--brand-primary,#FF1018)] text-white"
                         : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -581,7 +581,7 @@ function MemberAttendanceContent() {
                     onClick={() => setHistoryTab("history")}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all cursor-pointer ${
                       historyTab === "history"
-                        ? "bg-[#FF1018] text-white"
+                        ? "bg-[var(--brand-primary,#FF1018)] text-white"
                         : "text-white/60 hover:text-white"
                     }`}
                   >
@@ -741,7 +741,7 @@ export default function AttendancePage() {
     <Suspense
       fallback={
         <div className="min-h-screen bg-[#050508] text-white flex items-center justify-center">
-          <div className="w-8 h-8 border-2 border-[#FF1018] border-t-transparent rounded-full animate-spin" />
+          <div className="w-8 h-8 border-2 border-[var(--brand-primary,#FF1018)] border-t-transparent rounded-full animate-spin" />
         </div>
       }
     >

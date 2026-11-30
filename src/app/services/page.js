@@ -36,8 +36,8 @@ export default async function ServicesPage() {
 
       {/* Atmospheric Ambient Lighting Background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-[10%] -left-[10%] w-[650px] h-[650px] bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-[120px]" />
-        <div className="absolute top-[40%] -right-[15%] w-[600px] h-[600px] bg-radial from-[#FF1018]/10 via-transparent to-transparent blur-[140px]" />
+        <div className="absolute -top-[10%] -left-[10%] w-[650px] h-[650px] bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-[120px]" />
+        <div className="absolute top-[40%] -right-[15%] w-[600px] h-[600px] bg-radial from-[var(--brand-primary,#FF1018)]/10 via-transparent to-transparent blur-[140px]" />
         <div className="absolute -bottom-[10%] left-[20%] w-[500px] h-[500px] bg-radial from-[#1e1e24]/40 via-transparent to-transparent blur-[110px]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
       </div>
@@ -57,10 +57,10 @@ export default async function ServicesPage() {
         <ServicesFAQ />
 
         {/* 5. Final Conversion Bottom CTA Banner */}
-        <div className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-[16px] bg-gradient-to-br from-[#121217] via-[#0b0b0e] to-[#121217] border border-[#FF1018]/40 shadow-[0_20px_60px_rgba(255,16,24,0.15)] relative overflow-hidden text-center flex flex-col items-center">
-          <div className="absolute inset-0 bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-2xl pointer-events-none" />
+        <div className="mt-16 sm:mt-24 p-8 sm:p-12 rounded-[16px] bg-gradient-to-br from-[#121217] via-[#0b0b0e] to-[#121217] border border-[var(--brand-primary,#FF1018)]/40 shadow-[0_20px_60px_rgba(255,16,24,0.15)] relative overflow-hidden text-center flex flex-col items-center">
+          <div className="absolute inset-0 bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-2xl pointer-events-none" />
 
-          <span className="text-[#FF1018] text-xs font-black uppercase tracking-[0.2em] mb-2 inline-flex items-center gap-1.5">
+          <span className="text-[var(--brand-primary,#FF1018)] text-xs font-black uppercase tracking-[0.2em] mb-2 inline-flex items-center gap-1.5">
             <Flame className="w-3.5 h-3.5 fill-current" />
             Limited Trial Passes Available
           </span>
@@ -75,7 +75,7 @@ export default async function ServicesPage() {
 
           <Link
             href="/services"
-            className="px-8 py-3.5 rounded-[6px] bg-[#FF1018] hover:bg-[#ff252d] active:scale-95 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-[0_10px_30px_rgba(255,16,24,0.4)] transition-all cursor-pointer"
+            className="px-8 py-3.5 rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] active:scale-95 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 shadow-[0_10px_30px_rgba(255,16,24,0.4)] transition-all cursor-pointer"
           >
             <span>EXPLORE DISCIPLINES &amp; ENROL</span>
             <ArrowUpRight className="w-4 h-4 stroke-[3]" />
@@ -88,7 +88,7 @@ export default async function ServicesPage() {
         <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div className="flex items-center gap-2">
             <span className="text-white font-extrabold text-sm tracking-[-0.05em]">
-              MUSCLE<span className="text-[#FF1018]">GREED</span>
+              MUSCLE<span className="text-[var(--brand-primary,#FF1018)]">GREED</span>
             </span>
             <span>· Elite Athletic Facility</span>
           </div>
@@ -97,7 +97,7 @@ export default async function ServicesPage() {
           </div>
           <div className="flex items-center gap-4 text-[11px] font-bold uppercase">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <Link href="/services" className="text-[#FF1018] hover:text-white transition-colors">Services</Link>
+            <Link href="/services" className="text-[var(--brand-primary,#FF1018)] hover:text-white transition-colors">Services</Link>
             <Link href="/#about" className="hover:text-white transition-colors">About</Link>
             <Link href="/#contact" className="hover:text-white transition-colors">Contact</Link>
           </div>

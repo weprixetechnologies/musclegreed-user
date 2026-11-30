@@ -244,7 +244,7 @@ export default function RenewMembershipModal({
               className="relative w-full max-w-[560px] bg-gradient-to-b from-[#14141e] via-[#0c0c12] to-[#08080c] border border-white/15 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 text-white p-5 sm:p-7 my-auto"
             >
             {/* Top Edge Glow */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
             {/* Close Button */}
             {!isSubmitting && (
@@ -259,7 +259,7 @@ export default function RenewMembershipModal({
 
             {/* Header */}
             <div className="text-center mb-5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] font-black uppercase tracking-widest mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] font-black uppercase tracking-widest mb-2">
                 <RotateCcw className="w-3 h-3" />
                 <span>PASS RENEWAL & EXTENSION</span>
               </div>
@@ -280,13 +280,13 @@ export default function RenewMembershipModal({
             {/* Errors */}
             {lookupError && (
               <div className="mb-4 p-3 rounded-lg bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{lookupError}</span>
               </div>
             )}
             {submissionError && (
               <div className="mb-4 p-3 rounded-lg bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{submissionError}</span>
               </div>
             )}
@@ -306,7 +306,7 @@ export default function RenewMembershipModal({
                       value={membershipIdInput}
                       onChange={(e) => setMembershipIdInput(e.target.value.toUpperCase())}
                       onKeyDown={(e) => e.key === "Enter" && handleLookup()}
-                      className="w-full pl-9 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] font-mono tracking-wider uppercase font-bold"
+                      className="w-full pl-9 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] font-mono tracking-wider uppercase font-bold"
                     />
                   </div>
                   <p className="text-[11px] text-white/50 mt-1.5">
@@ -318,7 +318,7 @@ export default function RenewMembershipModal({
                   type="button"
                   onClick={() => handleLookup()}
                   disabled={loadingLookup || !membershipIdInput.trim()}
-                  className="w-full py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="w-full py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {loadingLookup ? (
                     <>
@@ -343,7 +343,7 @@ export default function RenewMembershipModal({
                   <div className="flex items-center justify-between pb-2 border-b border-white/10">
                     <div className="flex items-center gap-2">
                       <span className="text-xs font-mono font-bold text-white/60">MEMBERSHIP:</span>
-                      <span className="text-sm font-mono font-black text-[#FF1018]">
+                      <span className="text-sm font-mono font-black text-[var(--brand-primary,#FF1018)]">
                         {membershipData.membershipId}
                       </span>
                     </div>
@@ -417,13 +417,13 @@ export default function RenewMembershipModal({
                           key={plan.id}
                           onClick={() => setSelectedPlan(plan)}
                           className={`p-3.5 rounded-xl border transition-all cursor-pointer flex items-center justify-between ${isSelected
-                            ? "bg-[#FF1018]/10 border-[#FF1018] shadow-[0_0_15px_rgba(255,16,24,0.25)]"
+                            ? "bg-[var(--brand-primary,#FF1018)]/10 border-[var(--brand-primary,#FF1018)] shadow-[0_0_15px_rgba(255,16,24,0.25)]"
                             : "bg-white/[0.02] border-white/10 hover:border-white/25"
                             }`}
                         >
                           <div className="flex items-center gap-3">
                             <div
-                              className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? "border-[#FF1018] bg-[#FF1018]" : "border-white/30"
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center ${isSelected ? "border-[var(--brand-primary,#FF1018)] bg-[var(--brand-primary,#FF1018)]" : "border-white/30"
                                 }`}
                             >
                               {isSelected && <Check className="w-3 h-3 text-white stroke-[3]" />}
@@ -463,7 +463,7 @@ export default function RenewMembershipModal({
                     type="button"
                     onClick={() => setStep(3)}
                     disabled={!selectedPlan}
-                    className="flex-1 py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     <span>PROCEED TO PAYMENT ({selectedPlan?.salePrice || selectedPlan?.price || ""})</span>
                     <ChevronRight className="w-4 h-4" />
@@ -478,7 +478,7 @@ export default function RenewMembershipModal({
                 {/* Payment Summary */}
                 <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-between">
                   <div>
-                    <span className="text-[10px] font-mono text-[#FF1018] font-bold uppercase">
+                    <span className="text-[10px] font-mono text-[var(--brand-primary,#FF1018)] font-bold uppercase">
                       {membershipData.isOngoing ? "EXTENSION PASS" : "REACTIVATION PASS"}
                     </span>
                     <div className="text-sm font-bold text-white">{selectedPlan.title}</div>
@@ -494,7 +494,7 @@ export default function RenewMembershipModal({
 
                 {/* QR Scanner */}
                 <div className="p-4 rounded-xl bg-black/50 border border-white/10 text-center flex flex-col items-center">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#FF1018] font-black mb-2">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--brand-primary,#FF1018)] font-black mb-2">
                     OFFICIAL UPI QR SCANNER
                   </div>
                   <div className="relative p-2 bg-white rounded-xl shadow-lg mb-3">
@@ -593,7 +593,7 @@ export default function RenewMembershipModal({
                     placeholder="e.g. 529103847192"
                     value={utrNumber}
                     onChange={(e) => setUtrNumber(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] font-mono tracking-wider"
+                    className="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] font-mono tracking-wider"
                   />
                 </div>
 
@@ -610,7 +610,7 @@ export default function RenewMembershipModal({
                   <button
                     type="submit"
                     disabled={isSubmitting || uploadingImage || !screenshotUrl}
-                    className="flex-1 py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -657,7 +657,7 @@ export default function RenewMembershipModal({
                   <div className="flex items-center justify-between pb-2 border-b border-white/10">
                     <div>
                       <span className="text-[10px] text-white/50 uppercase font-mono block">MEMBERSHIP ID</span>
-                      <span className="text-lg font-black font-mono text-[#FF1018]">
+                      <span className="text-lg font-black font-mono text-[var(--brand-primary,#FF1018)]">
                         {confirmationData.membershipId}
                       </span>
                     </div>
@@ -720,7 +720,7 @@ export default function RenewMembershipModal({
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-left space-y-2 max-w-md mx-auto">
                   <div className="flex items-center justify-between text-xs pb-1.5 border-b border-white/10">
                     <span className="font-bold text-white uppercase text-[11px] flex items-center gap-1.5">
-                      <PhoneCall className="w-3.5 h-3.5 text-[#FF1018]" />
+                      <PhoneCall className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                       <span>DESK HELPLINE &amp; SUPPORT</span>
                     </span>
                     <span className="text-[10px] text-emerald-400 font-mono">ACTIVE (6 AM - 10 PM)</span>
@@ -728,13 +728,13 @@ export default function RenewMembershipModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/70 pt-1">
                     <div>
                       <span className="text-[10px] text-white/40 block uppercase">FRONT DESK CONTACT</span>
-                      <a href="tel:+919876543210" className="text-white font-mono font-bold hover:text-[#FF1018] transition-colors">
+                      <a href="tel:+919876543210" className="text-white font-mono font-bold hover:text-[var(--brand-primary,#FF1018)] transition-colors">
                         +91 98765 43210
                       </a>
                     </div>
                     <div>
                       <span className="text-[10px] text-white/40 block uppercase">SUPPORT EMAIL</span>
-                      <a href="mailto:support@musclegreed.com" className="text-white font-mono font-bold hover:text-[#FF1018] transition-colors">
+                      <a href="mailto:support@musclegreed.com" className="text-white font-mono font-bold hover:text-[var(--brand-primary,#FF1018)] transition-colors">
                         support@musclegreed.com
                       </a>
                     </div>
@@ -744,7 +744,7 @@ export default function RenewMembershipModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full max-w-md mx-auto py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-[0_4px_20px_rgba(255,16,24,0.4)]"
+                  className="w-full max-w-md mx-auto py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all cursor-pointer shadow-[0_4px_20px_rgba(255,16,24,0.4)]"
                 >
                   DONE
                 </button>

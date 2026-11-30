@@ -241,7 +241,7 @@ export default function CameraScannerModal({
               className="relative w-full max-w-[460px] bg-gradient-to-b from-[#14141e] via-[#0c0c12] to-[#08080c] border border-white/15 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 text-white p-5 sm:p-7 my-auto overflow-hidden"
             >
               {/* Top Accent Line */}
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
               {/* Close Button */}
               {!loadingPunch && (
@@ -255,7 +255,7 @@ export default function CameraScannerModal({
 
               {/* Header */}
               <div className="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
-                <div className="w-10 h-10 rounded-xl bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018]">
+                <div className="w-10 h-10 rounded-xl bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)]">
                   <Camera className="w-5 h-5" />
                 </div>
                 <div>
@@ -342,7 +342,7 @@ export default function CameraScannerModal({
                   {/* Error Notification */}
                   {errorMsg && (
                     <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2.5 leading-relaxed">
-                      <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                      <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                       <div>{errorMsg}</div>
                     </div>
                   )}
@@ -350,7 +350,7 @@ export default function CameraScannerModal({
                   {/* Punch Loading Indicator */}
                   {loadingPunch && (
                     <div className="p-6 rounded-2xl bg-black/60 border border-white/10 text-center space-y-3">
-                      <div className="w-10 h-10 border-3 border-[#FF1018] border-t-transparent rounded-full animate-spin mx-auto" />
+                      <div className="w-10 h-10 border-3 border-[var(--brand-primary,#FF1018)] border-t-transparent rounded-full animate-spin mx-auto" />
                       <div className="text-sm font-bold text-white uppercase">
                         RECORDING CHECK-{punchResult?.punchType || "IN/OUT"}...
                       </div>
@@ -371,9 +371,9 @@ export default function CameraScannerModal({
                       {/* Animated Scanner Reticle / Crosshair */}
                       {scanning && (
                         <div className="absolute inset-0 pointer-events-none flex items-center justify-center p-8">
-                          <div className="relative w-full h-full max-w-[240px] max-h-[240px] border-2 border-dashed border-[#FF1018]/60 rounded-2xl">
+                          <div className="relative w-full h-full max-w-[240px] max-h-[240px] border-2 border-dashed border-[var(--brand-primary,#FF1018)]/60 rounded-2xl">
                             {/* Scanning laser beam animation */}
-                            <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[#FF1018] to-transparent shadow-[0_0_12px_#FF1018] animate-bounce" />
+                            <div className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent shadow-[0_0_12px_var(--brand-primary,#FF1018)] animate-bounce" />
                           </div>
                         </div>
                       )}

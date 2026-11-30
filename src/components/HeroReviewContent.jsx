@@ -40,7 +40,7 @@ export default function HeroReviewContent({ content }) {
 
         {/* Dynamic Reviews Count & Label */}
         <div className="text-[14px] sm:text-[16px] lg:text-[17px] font-bold tracking-[-0.06em]">
-          <span className="text-[#FF1018]">{reviewCount} </span>
+          <span className="text-brand-primary">{reviewCount} </span>
           <span className="text-[#F1C40F]">{reviewLabel}</span>
         </div>
       </motion.div>
@@ -64,14 +64,10 @@ export default function HeroReviewContent({ content }) {
       >
         <Link href={ctaLink} className="w-full sm:w-auto">
           <motion.button
-            whileHover={{
-              scale: 1.03,
-              backgroundColor: "#ff262e",
-              boxShadow: "0 6px 20px rgba(255, 16, 24, 0.4)",
-            }}
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 25 }}
-            className="w-full sm:w-[255px] h-[42px] sm:h-[44px] bg-[#FF1018] text-white font-bold text-[15px] sm:text-[16px] rounded-[8px] flex items-center justify-center transition-all cursor-pointer tracking-[-0.06em] shadow-lg"
+            className="w-full sm:w-[255px] h-[42px] sm:h-[44px] bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-[15px] sm:text-[16px] rounded-[8px] flex items-center justify-center transition-all cursor-pointer tracking-[-0.06em] shadow-brand-glow"
           >
             {ctaText}
           </motion.button>

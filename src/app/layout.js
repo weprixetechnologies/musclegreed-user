@@ -1,6 +1,7 @@
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { MemberAuthProvider } from "@/context/MemberAuthContext";
+import { BrandingProvider } from "@/context/BrandingContext";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -25,7 +26,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#050508] text-white overflow-x-clip">
-        <MemberAuthProvider>{children}</MemberAuthProvider>
+        <BrandingProvider>
+          <MemberAuthProvider>{children}</MemberAuthProvider>
+        </BrandingProvider>
       </body>
     </html>
   );

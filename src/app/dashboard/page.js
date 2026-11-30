@@ -49,7 +49,7 @@ function getServiceIcon(serviceTitle = "") {
   if (t.includes("swim")) return <Waves className="w-4 h-4 text-cyan-400" />;
   if (t.includes("combat") || t.includes("mma") || t.includes("wrestl"))
     return <Flame className="w-4 h-4 text-amber-400" />;
-  return <Dumbbell className="w-4 h-4 text-[#FF1018]" />;
+  return <Dumbbell className="w-4 h-4 text-[var(--brand-primary,#FF1018)]" />;
 }
 
 // Format date helper
@@ -255,14 +255,14 @@ export default function MemberDashboardPage() {
   }, [memberships, activeTab, searchQuery]);
 
   return (
-    <main className="relative min-h-screen w-full bg-[#050508] text-white overflow-x-clip pb-28 selection:bg-[#FF1018] selection:text-white">
+    <main className="relative min-h-screen w-full bg-[#050508] text-white overflow-x-clip pb-28 selection:bg-[var(--brand-primary,#FF1018)] selection:text-white">
       {/* Header */}
       <Header isFixed={true} />
 
       {/* Atmospheric Ambient Glow Effects */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-[15%] right-[5%] w-[680px] h-[680px] bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-[140px]" />
-        <div className="absolute top-[35%] -left-[10%] w-[580px] h-[580px] bg-radial from-[#FF1018]/10 via-transparent to-transparent blur-[160px]" />
+        <div className="absolute -top-[15%] right-[5%] w-[680px] h-[680px] bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-[140px]" />
+        <div className="absolute top-[35%] -left-[10%] w-[580px] h-[580px] bg-radial from-[var(--brand-primary,#FF1018)]/10 via-transparent to-transparent blur-[160px]" />
         <div className="absolute bottom-[10%] right-[15%] w-[500px] h-[500px] bg-radial from-emerald-500/5 via-transparent to-transparent blur-[150px]" />
       </div>
 
@@ -278,15 +278,15 @@ export default function MemberDashboardPage() {
             className="max-w-xl mx-auto py-12 px-6 sm:px-10 rounded-3xl bg-gradient-to-b from-[#101016]/90 to-[#08080c]/90 border border-white/10 backdrop-blur-2xl shadow-[0_20px_70px_rgba(0,0,0,0.85)] relative overflow-hidden"
           >
             {/* Top Accent Line */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
             <div className="text-center">
-              <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[#FF1018]/25 to-black border border-[#FF1018]/40 text-[#FF1018] mb-6 shadow-[0_0_40px_rgba(255,16,24,0.3)]">
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--brand-primary,#FF1018)]/25 to-black border border-[var(--brand-primary,#FF1018)]/40 text-[var(--brand-primary,#FF1018)] mb-6 shadow-[0_0_40px_rgba(255,16,24,0.3)]">
                 <Dumbbell className="w-10 h-10" />
               </div>
 
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono font-bold text-white/70 uppercase tracking-widest mb-3">
-                <Sparkles className="w-3.5 h-3.5 text-[#FF1018]" />
+                <Sparkles className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                 <span>MUSCLEGREED ATHLETE HUB</span>
               </div>
 
@@ -353,7 +353,7 @@ export default function MemberDashboardPage() {
               {/* Primary Action Button */}
               <button
                 onClick={() => setLoginModalOpen(true)}
-                className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] hover:from-[#ff2b32] hover:to-[#FF1018] text-white text-sm font-black uppercase tracking-wider transition-all shadow-[0_10px_35px_rgba(255,16,24,0.4)] hover:shadow-[0_12px_45px_rgba(255,16,24,0.6)] cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-4 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] hover:from-[#ff2b32] hover:to-[var(--brand-primary,#FF1018)] text-white text-sm font-black uppercase tracking-wider transition-all shadow-[0_10px_35px_rgba(255,16,24,0.4)] hover:shadow-[0_12px_45px_rgba(255,16,24,0.6)] cursor-pointer flex items-center justify-center gap-2"
               >
                 <span>SIGN IN WITH PHONE & PASSWORD</span>
                 <ArrowRight className="w-4 h-4" />
@@ -363,7 +363,7 @@ export default function MemberDashboardPage() {
                 New athlete?{" "}
                 <Link
                   href="/subscriptions"
-                  className="text-white hover:text-[#FF1018] font-bold underline transition-colors"
+                  className="text-white hover:text-[var(--brand-primary,#FF1018)] font-bold underline transition-colors"
                 >
                   Browse gym subscriptions to get your pass &rarr;
                 </Link>
@@ -385,14 +385,14 @@ export default function MemberDashboardPage() {
               className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-[#111118]/95 via-[#0c0c12]/95 to-[#08080c]/95 border border-white/10 backdrop-blur-xl shadow-2xl relative overflow-hidden"
             >
               {/* Subtle Ambient Accent */}
-              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
-              <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#FF1018]/10 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
+              <div className="absolute -right-20 -top-20 w-64 h-64 bg-[var(--brand-primary,#FF1018)]/10 rounded-full blur-3xl pointer-events-none" />
 
               <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
                 {/* Left: Avatar & Identity */}
                 <div className="flex items-center gap-4 sm:gap-5">
                   <div className="relative">
-                    <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-[#FF1018] via-zinc-900 to-black p-0.5 shadow-[0_0_30px_rgba(255,16,24,0.35)]">
+                    <div className="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-[var(--brand-primary,#FF1018)] via-zinc-900 to-black p-0.5 shadow-[0_0_30px_rgba(255,16,24,0.35)]">
                       <div className="w-full h-full rounded-[14px] bg-[#0c0c12] flex items-center justify-center text-white font-black text-2xl sm:text-3xl">
                         {member?.name ? member.name.charAt(0).toUpperCase() : "A"}
                       </div>
@@ -415,7 +415,7 @@ export default function MemberDashboardPage() {
 
                     <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs text-white/60 mt-1.5 font-mono">
                       <span className="flex items-center gap-1 text-white/80">
-                        <Phone className="w-3.5 h-3.5 text-[#FF1018]" />
+                        <Phone className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                         {member?.phone}
                       </span>
                       <span className="text-white/20">&bull;</span>
@@ -460,7 +460,7 @@ export default function MemberDashboardPage() {
                   {/* Browse Subscriptions */}
                   <Link
                     href="/subscriptions"
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] hover:from-[#ff2b32] hover:to-[#FF1018] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_20px_rgba(255,16,24,0.35)] cursor-pointer hover:scale-[1.02]"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] hover:from-[#ff2b32] hover:to-[var(--brand-primary,#FF1018)] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_20px_rgba(255,16,24,0.35)] cursor-pointer hover:scale-[1.02]"
                   >
                     <PlusCircle className="w-4 h-4" />
                     <span>NEW PASS</span>
@@ -617,7 +617,7 @@ export default function MemberDashboardPage() {
                       {isCurrent && (
                         <motion.div
                           layoutId="activeTabBadge"
-                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#b90d14]"
+                          className="absolute inset-0 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#b90d14]"
                           transition={{
                             type: "spring",
                             stiffness: 400,
@@ -649,7 +649,7 @@ export default function MemberDashboardPage() {
                     placeholder="Search pass, sport, or ID..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-8 pr-7 py-2 rounded-xl bg-[#0c0c12] border border-white/10 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] transition-colors font-mono"
+                    className="w-full pl-8 pr-7 py-2 rounded-xl bg-[#0c0c12] border border-white/10 text-xs text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] transition-colors font-mono"
                   />
                   {searchQuery && (
                     <button
@@ -673,7 +673,7 @@ export default function MemberDashboardPage() {
                   <RotateCcw
                     className={`w-3.5 h-3.5 ${
                       loadingMemberships || loadingAttendance
-                        ? "animate-spin text-[#FF1018]"
+                        ? "animate-spin text-[var(--brand-primary,#FF1018)]"
                         : ""
                     }`}
                   />
@@ -684,7 +684,7 @@ export default function MemberDashboardPage() {
             {/* Error Message */}
             {error && (
               <div className="p-4 rounded-2xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-3">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
@@ -734,7 +734,7 @@ export default function MemberDashboardPage() {
                       <div className="pt-2">
                         <Link
                           href="/subscriptions"
-                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_25px_rgba(255,16,24,0.35)] hover:scale-105 transition-all"
+                          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] text-white text-xs font-black uppercase tracking-wider shadow-[0_4px_25px_rgba(255,16,24,0.35)] hover:scale-105 transition-all"
                         >
                           <span>EXPLORE MEMBERSHIP PLANS</span>
                           <ArrowRight className="w-4 h-4" />
@@ -983,7 +983,7 @@ export default function MemberDashboardPage() {
                                                 <span className="font-bold text-white uppercase text-xs">
                                                   {upPass.planTitle}
                                                 </span>
-                                                <span className="text-[10px] text-[#FF1018] font-bold">
+                                                <span className="text-[10px] text-[var(--brand-primary,#FF1018)] font-bold">
                                                   ({upPass.intervalType})
                                                 </span>
                                               </div>
@@ -1041,7 +1041,7 @@ export default function MemberDashboardPage() {
                                   className="w-full p-3 flex items-center justify-between text-left text-xs font-mono text-white/70 hover:bg-white/[0.03] transition-colors cursor-pointer"
                                 >
                                   <div className="flex items-center gap-2">
-                                    <Receipt className="w-3.5 h-3.5 text-[#FF1018]" />
+                                    <Receipt className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                                     <span>
                                       Latest Payment Proof (UTR:{" "}
                                       {m.recentOrders[0].utr_number?.slice(0, 8)}
@@ -1116,7 +1116,7 @@ export default function MemberDashboardPage() {
                             {isPaused && (
                               <button
                                 onClick={() => handleOpenRenew(m.membership_id)}
-                                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] hover:from-[#ff2b32] hover:to-[#FF1018] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.45)] flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02]"
+                                className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] hover:from-[#ff2b32] hover:to-[var(--brand-primary,#FF1018)] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.45)] flex items-center justify-center gap-1.5 cursor-pointer hover:scale-[1.02]"
                               >
                                 <RotateCcw className="w-4 h-4" />
                                 <span>REACTIVATE PASS</span>
@@ -1414,7 +1414,7 @@ export default function MemberDashboardPage() {
                   <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-4">
                     <div>
                       <h3 className="text-lg font-black uppercase text-white flex items-center gap-2">
-                        <Receipt className="w-5 h-5 text-[#FF1018]" />
+                        <Receipt className="w-5 h-5 text-[var(--brand-primary,#FF1018)]" />
                         <span>SUBSCRIPTION ORDERS & PAYMENT PROOFS</span>
                       </h3>
                       <p className="text-xs text-white/50 mt-0.5">
@@ -1524,7 +1524,7 @@ export default function MemberDashboardPage() {
               className="relative w-full max-w-[420px] rounded-3xl bg-gradient-to-b from-[#181822] via-[#0d0d14] to-[#08080c] border border-white/20 p-6 sm:p-7 shadow-[0_25px_80px_rgba(0,0,0,0.95)] z-10 text-white overflow-hidden"
             >
               {/* Metallic Accent Top Glow */}
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
               {/* Close Button */}
               <button
@@ -1537,7 +1537,7 @@ export default function MemberDashboardPage() {
               {/* Card Header: Brand Logo & Chip */}
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                 <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-lg bg-[#FF1018] flex items-center justify-center text-white font-black text-sm">
+                  <div className="w-8 h-8 rounded-lg bg-[var(--brand-primary,#FF1018)] flex items-center justify-center text-white font-black text-sm">
                     MG
                   </div>
                   <div>
@@ -1632,7 +1632,7 @@ export default function MemberDashboardPage() {
                 </button>
                 <button
                   onClick={() => setDigitalPassItem(null)}
-                  className="flex-1 py-3 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase transition-all flex items-center justify-center cursor-pointer shadow-[0_4px_15px_rgba(255,16,24,0.35)]"
+                  className="flex-1 py-3 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase transition-all flex items-center justify-center cursor-pointer shadow-[0_4px_15px_rgba(255,16,24,0.35)]"
                 >
                   CLOSE PASS
                 </button>

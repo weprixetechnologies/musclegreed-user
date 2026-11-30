@@ -82,7 +82,7 @@ export default function ServicesList({ initialServices }) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search disciplines..."
-            className="w-full pl-8 pr-3 py-2 rounded-[6px] bg-[#0e0e13] border border-white/10 focus:border-[#FF1018] focus:outline-none text-xs text-white placeholder-white/30 transition-colors"
+            className="w-full pl-8 pr-3 py-2 rounded-[6px] bg-[#0e0e13] border border-white/10 focus:border-[var(--brand-primary,#FF1018)] focus:outline-none text-xs text-white placeholder-white/30 transition-colors"
           />
           {searchQuery && (
             <button
@@ -109,14 +109,14 @@ export default function ServicesList({ initialServices }) {
           ))
         ) : (
           <div className="p-12 text-center rounded-[12px] bg-[#0c0c10] border border-white/10">
-            <Flame className="w-8 h-8 text-[#FF1018] mx-auto mb-2 opacity-50" />
+            <Flame className="w-8 h-8 text-[var(--brand-primary,#FF1018)] mx-auto mb-2 opacity-50" />
             <p className="text-white font-bold text-sm">No services found matching &quot;{searchQuery}&quot;</p>
             <button
               onClick={() => {
                 setSearchQuery("");
                 setActiveCategory("all");
               }}
-              className="mt-3 text-xs text-[#FF1018] underline font-bold cursor-pointer"
+              className="mt-3 text-xs text-[var(--brand-primary,#FF1018)] underline font-bold cursor-pointer"
             >
               Reset filters
             </button>
@@ -125,9 +125,9 @@ export default function ServicesList({ initialServices }) {
       </div>
 
       {/* Conversion Banner Below Services */}
-      <div className="mt-8 p-4 rounded-[10px] bg-gradient-to-r from-[#FF1018]/15 via-[#121217] to-[#FF1018]/15 border border-[#FF1018]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div className="mt-8 p-4 rounded-[10px] bg-gradient-to-r from-[var(--brand-primary,#FF1018)]/15 via-[#121217] to-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-[#FF1018]/20 flex items-center justify-center text-[#FF1018] shrink-0">
+          <div className="w-8 h-8 rounded-full bg-[var(--brand-primary,#FF1018)]/20 flex items-center justify-center text-[var(--brand-primary,#FF1018)] shrink-0">
             <ShieldCheck className="w-4 h-4" />
           </div>
           <div>

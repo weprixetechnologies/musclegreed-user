@@ -322,7 +322,7 @@ export default function EnrollmentModal({
             className="relative w-full max-w-[540px] bg-[#0c0c10] border border-white/15 rounded-[16px] shadow-[0_25px_70px_rgba(0,0,0,0.95)] z-10 text-white p-5 sm:p-7 my-auto"
           >
             {/* Top Edge Glow */}
-            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+            <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
             {/* Close Button */}
             {!isSubmitting && (
@@ -337,7 +337,7 @@ export default function EnrollmentModal({
 
             {/* Modal Header */}
             <div className="text-center mb-5">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] font-black uppercase tracking-widest mb-2">
+              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] font-black uppercase tracking-widest mb-2">
                 <Sparkles className="w-3 h-3" />
                 <span>STEP {step} OF 3 &bull; ENROL NOW</span>
               </div>
@@ -357,7 +357,7 @@ export default function EnrollmentModal({
             {step < 3 && (
               <div className="p-3.5 rounded-xl bg-white/[0.04] border border-white/10 mb-5 flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#FF1018]">
+                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--brand-primary,#FF1018)]">
                     {interval} PASS
                   </span>
                   <div className="text-sm font-extrabold text-white">{planTitle}</div>
@@ -373,7 +373,7 @@ export default function EnrollmentModal({
             {/* Error Message */}
             {submissionError && (
               <div className="mb-4 p-3 rounded-lg bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                 <span>{submissionError}</span>
               </div>
             )}
@@ -390,7 +390,7 @@ export default function EnrollmentModal({
                     <select
                       value={countryCode}
                       onChange={(e) => setCountryCode(e.target.value)}
-                      className="w-[100px] bg-white/5 border border-white/10 rounded-lg px-2.5 py-2.5 text-xs text-white focus:outline-none focus:border-[#FF1018]"
+                      className="w-[100px] bg-white/5 border border-white/10 rounded-lg px-2.5 py-2.5 text-xs text-white focus:outline-none focus:border-[var(--brand-primary,#FF1018)]"
                     >
                       {COUNTRY_CODES.map((c) => (
                         <option key={c.code} value={c.code} className="bg-[#121218] text-white">
@@ -410,7 +410,7 @@ export default function EnrollmentModal({
                           setPhoneChecked(false);
                         }}
                         onBlur={handlePhoneBlur}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] font-mono"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] font-mono"
                       />
                     </div>
                   </div>
@@ -455,7 +455,7 @@ export default function EnrollmentModal({
                       placeholder="Marcus Stone"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018]"
+                      className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)]"
                     />
                   </div>
                 </div>
@@ -479,7 +479,7 @@ export default function EnrollmentModal({
                         placeholder="••••••••"
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018]"
+                        className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)]"
                       />
                     </div>
                   </div>
@@ -489,7 +489,7 @@ export default function EnrollmentModal({
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer mt-4"
+                  className="w-full py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer mt-4"
                 >
                   <span>CONTINUE TO PAYMENT</span>
                   <ChevronRight className="w-4 h-4" />
@@ -502,7 +502,7 @@ export default function EnrollmentModal({
               <form onSubmit={handleSubmitPayment} className="space-y-4">
                 {/* Payment Scanner & UPI Information */}
                 <div className="p-4 rounded-xl bg-black/50 border border-white/10 text-center flex flex-col items-center">
-                  <div className="text-[10px] font-mono uppercase tracking-widest text-[#FF1018] font-black mb-2">
+                  <div className="text-[10px] font-mono uppercase tracking-widest text-[var(--brand-primary,#FF1018)] font-black mb-2">
                     OFFICIAL UPI QR SCANNER
                   </div>
 
@@ -613,7 +613,7 @@ export default function EnrollmentModal({
                     placeholder="e.g. 432190887123"
                     value={utrNumber}
                     onChange={(e) => setUtrNumber(e.target.value)}
-                    className="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] font-mono tracking-wider"
+                    className="w-full px-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] font-mono tracking-wider"
                   />
                   <p className="text-[10px] text-white/40 mt-1">
                     You can find the 12-digit UPI Ref ID / UTR in your payment app transaction details.
@@ -633,7 +633,7 @@ export default function EnrollmentModal({
                   <button
                     type="submit"
                     disabled={isSubmitting || uploadingImage || !screenshotUrl}
-                    className="flex-1 py-3.5 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="flex-1 py-3.5 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <>
@@ -680,7 +680,7 @@ export default function EnrollmentModal({
                   <div className="flex items-center justify-between pb-3 border-b border-white/10">
                     <div>
                       <span className="text-[10px] text-white/50 uppercase font-mono block">YOUR MEMBERSHIP ID</span>
-                      <span className="text-xl font-black font-mono text-[#FF1018] tracking-wider">
+                      <span className="text-xl font-black font-mono text-[var(--brand-primary,#FF1018)] tracking-wider">
                         {confirmationData.membershipId}
                       </span>
                     </div>
@@ -767,7 +767,7 @@ export default function EnrollmentModal({
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 text-left space-y-2 max-w-md mx-auto">
                   <div className="flex items-center justify-between text-xs pb-1.5 border-b border-white/10">
                     <span className="font-bold text-white uppercase text-[11px] flex items-center gap-1.5">
-                      <PhoneCall className="w-3.5 h-3.5 text-[#FF1018]" />
+                      <PhoneCall className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]" />
                       <span>CONTACT PERSON &amp; GYM DESK</span>
                     </span>
                     <span className="text-[10px] text-emerald-400 font-mono">DESK ONLINE (6 AM - 10 PM)</span>
@@ -775,13 +775,13 @@ export default function EnrollmentModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-white/70 pt-1">
                     <div>
                       <span className="text-[10px] text-white/40 block uppercase">FRONT DESK HELPLINE</span>
-                      <a href="tel:+919876543210" className="text-white font-mono font-bold hover:text-[#FF1018] transition-colors">
+                      <a href="tel:+919876543210" className="text-white font-mono font-bold hover:text-[var(--brand-primary,#FF1018)] transition-colors">
                         +91 98765 43210
                       </a>
                     </div>
                     <div>
                       <span className="text-[10px] text-white/40 block uppercase">SUPPORT EMAIL</span>
-                      <a href="mailto:support@musclegreed.com" className="text-white font-mono font-bold hover:text-[#FF1018] transition-colors">
+                      <a href="mailto:support@musclegreed.com" className="text-white font-mono font-bold hover:text-[var(--brand-primary,#FF1018)] transition-colors">
                         support@musclegreed.com
                       </a>
                     </div>
@@ -796,7 +796,7 @@ export default function EnrollmentModal({
                   <Link
                     href="/dashboard"
                     onClick={onClose}
-                    className="px-5 py-3 rounded-xl bg-[#FF1018] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-[0_4px_20px_rgba(255,16,24,0.4)]"
+                    className="px-5 py-3 rounded-xl bg-[var(--brand-primary,#FF1018)] hover:bg-[#e00d14] text-white text-xs font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 shadow-[0_4px_20px_rgba(255,16,24,0.4)]"
                   >
                     <FileText className="w-4 h-4" />
                     <span>VIEW IN MY DASHBOARD</span>

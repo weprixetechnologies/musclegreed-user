@@ -58,8 +58,8 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
       className="relative w-full py-20 sm:py-24 md:py-32 bg-[#060609] overflow-hidden select-none border-t border-white/5"
     >
       {/* Background ambient red glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-radial from-[#FF1018]/10 via-transparent to-transparent pointer-events-none blur-3xl" />
-      <div className="absolute -bottom-10 right-0 w-[450px] h-[450px] bg-radial from-[#FF1018]/5 via-transparent to-transparent pointer-events-none blur-2xl" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[500px] bg-radial from-[var(--brand-primary,#FF1018)]/10 via-transparent to-transparent pointer-events-none blur-3xl" />
+      <div className="absolute -bottom-10 right-0 w-[450px] h-[450px] bg-radial from-[var(--brand-primary,#FF1018)]/5 via-transparent to-transparent pointer-events-none blur-2xl" />
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-5 sm:px-8 md:px-10">
         {/* Section Heading */}
@@ -69,9 +69,9 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-3.5"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[11px] sm:text-xs font-black uppercase tracking-widest mb-3.5"
           >
-            <span className="w-2 h-2 rounded-full bg-[#FF1018] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[var(--brand-primary,#FF1018)] animate-pulse" />
             <span>{aboutBadge}</span>
           </motion.div>
 
@@ -85,7 +85,7 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             {aboutLine1}
             <br />
             {aboutOutline && <span className="stroke-red-outline">{aboutOutline} </span>}
-            <span className="text-[#FF1018]">{aboutHighlight}</span>
+            <span className="text-[var(--brand-primary,#FF1018)]">{aboutHighlight}</span>
           </motion.h2>
 
           <motion.p
@@ -107,19 +107,19 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative p-7 sm:p-9 md:p-10 rounded-[18px] bg-[#0c0c11] border border-white/10 hover:border-[#FF1018]/40 transition-all shadow-2xl flex flex-col justify-between group overflow-hidden"
+            className="relative p-7 sm:p-9 md:p-10 rounded-[18px] bg-[#0c0c11] border border-white/10 hover:border-[var(--brand-primary,#FF1018)]/40 transition-all shadow-2xl flex flex-col justify-between group overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-radial from-[#FF1018]/15 via-transparent to-transparent pointer-events-none blur-2xl group-hover:scale-125 transition-transform duration-700" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent pointer-events-none blur-2xl group-hover:scale-125 transition-transform duration-700" />
 
             <div>
               {/* Badge + Icon */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018] shadow-md">
+                  <div className="w-12 h-12 rounded-[10px] bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)] shadow-md">
                     <Compass className="w-6 h-6 stroke-[2.2]" />
                   </div>
                   <div>
-                    <span className="text-[10px] sm:text-[11px] font-black uppercase text-[#FF1018] tracking-widest block">
+                    <span className="text-[10px] sm:text-[11px] font-black uppercase text-[var(--brand-primary,#FF1018)] tracking-widest block">
                       {missionBadge}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black uppercase text-white tracking-[-0.04em]">
@@ -128,13 +128,13 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
                   </div>
                 </div>
 
-                <span className="text-3xl font-black text-white/10 group-hover:text-[#FF1018]/20 transition-colors">
+                <span className="text-3xl font-black text-white/10 group-hover:text-[var(--brand-primary,#FF1018)]/20 transition-colors">
                   01
                 </span>
               </div>
 
               {/* Tagline */}
-              <div className="text-white font-extrabold uppercase text-sm sm:text-base tracking-[-0.03em] mb-3 text-[#FF1018]">
+              <div className="text-white font-extrabold uppercase text-sm sm:text-base tracking-[-0.03em] mb-3 text-[var(--brand-primary,#FF1018)]">
                 {missionTagline}
               </div>
 
@@ -146,7 +146,7 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
               <div className="space-y-3 pt-2 border-t border-white/10">
                 {missionItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1018] mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--brand-primary,#FF1018)] mt-0.5 flex-shrink-0" />
                     <span className="text-xs sm:text-sm text-white/80 font-medium leading-snug">
                       <strong className="text-white font-bold">{item.title} </strong>
                       {item.text}
@@ -163,19 +163,19 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="relative p-7 sm:p-9 md:p-10 rounded-[18px] bg-[#0c0c11] border border-white/10 hover:border-[#FF1018]/40 transition-all shadow-2xl flex flex-col justify-between group overflow-hidden"
+            className="relative p-7 sm:p-9 md:p-10 rounded-[18px] bg-[#0c0c11] border border-white/10 hover:border-[var(--brand-primary,#FF1018)]/40 transition-all shadow-2xl flex flex-col justify-between group overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-48 h-48 bg-radial from-[#FF1018]/15 via-transparent to-transparent pointer-events-none blur-2xl group-hover:scale-125 transition-transform duration-700" />
+            <div className="absolute top-0 right-0 w-48 h-48 bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent pointer-events-none blur-2xl group-hover:scale-125 transition-transform duration-700" />
 
             <div>
               {/* Badge + Icon */}
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018] shadow-md">
+                  <div className="w-12 h-12 rounded-[10px] bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)] shadow-md">
                     <Target className="w-6 h-6 stroke-[2.2]" />
                   </div>
                   <div>
-                    <span className="text-[10px] sm:text-[11px] font-black uppercase text-[#FF1018] tracking-widest block">
+                    <span className="text-[10px] sm:text-[11px] font-black uppercase text-[var(--brand-primary,#FF1018)] tracking-widest block">
                       {goalsBadge}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black uppercase text-white tracking-[-0.04em]">
@@ -184,13 +184,13 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
                   </div>
                 </div>
 
-                <span className="text-3xl font-black text-white/10 group-hover:text-[#FF1018]/20 transition-colors">
+                <span className="text-3xl font-black text-white/10 group-hover:text-[var(--brand-primary,#FF1018)]/20 transition-colors">
                   02
                 </span>
               </div>
 
               {/* Tagline */}
-              <div className="text-white font-extrabold uppercase text-sm sm:text-base tracking-[-0.03em] mb-3 text-[#FF1018]">
+              <div className="text-white font-extrabold uppercase text-sm sm:text-base tracking-[-0.03em] mb-3 text-[var(--brand-primary,#FF1018)]">
                 {goalsTagline}
               </div>
 
@@ -202,7 +202,7 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
               <div className="space-y-3 pt-2 border-t border-white/10">
                 {goalsItems.map((item, idx) => (
                   <div key={idx} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF1018] mt-0.5 flex-shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--brand-primary,#FF1018)] mt-0.5 flex-shrink-0" />
                     <span className="text-xs sm:text-sm text-white/80 font-medium leading-snug">
                       <strong className="text-white font-bold">{item.title} </strong>
                       {item.text}
@@ -229,7 +229,7 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             >
               <div
                 className={`text-2xl sm:text-3xl md:text-4xl font-black tracking-[-0.04em] ${
-                  stat.highlight ? "text-[#FF1018]" : "text-white"
+                  stat.highlight ? "text-[var(--brand-primary,#FF1018)]" : "text-white"
                 }`}
               >
                 {stat.value}
@@ -247,11 +247,11 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="relative p-8 sm:p-12 md:p-14 rounded-[20px] bg-gradient-to-r from-[#12121a] via-[#0d0d12] to-[#12121a] border border-[#FF1018]/30 shadow-2xl text-center flex flex-col items-center overflow-hidden"
+          className="relative p-8 sm:p-12 md:p-14 rounded-[20px] bg-gradient-to-r from-[#12121a] via-[#0d0d12] to-[#12121a] border border-[var(--brand-primary,#FF1018)]/30 shadow-2xl text-center flex flex-col items-center overflow-hidden"
         >
-          <div className="absolute inset-0 bg-radial from-[#FF1018]/15 via-transparent to-transparent pointer-events-none blur-3xl" />
+          <div className="absolute inset-0 bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent pointer-events-none blur-3xl" />
 
-          <span className="text-[#FF1018] text-xs font-black uppercase tracking-widest mb-3 flex items-center gap-2">
+          <span className="text-[var(--brand-primary,#FF1018)] text-xs font-black uppercase tracking-widest mb-3 flex items-center gap-2">
             <Flame className="w-4 h-4 fill-current" />
             STEP INTO THE IRON BREED
           </span>
@@ -268,7 +268,7 @@ export default function AboutSection({ about, mission, goals, stats: statsProp }
             <motion.button
               whileHover={{ scale: 1.04, backgroundColor: "#ff262e" }}
               whileTap={{ scale: 0.98 }}
-              className="px-8 py-3.5 rounded-[10px] bg-[#FF1018] text-white font-extrabold uppercase text-xs sm:text-sm tracking-widest shadow-xl shadow-[#FF1018]/25 flex items-center gap-2 cursor-pointer transition-all"
+              className="px-8 py-3.5 rounded-[10px] bg-[var(--brand-primary,#FF1018)] text-white font-extrabold uppercase text-xs sm:text-sm tracking-widest shadow-xl shadow-[var(--brand-primary,#FF1018)]/25 flex items-center gap-2 cursor-pointer transition-all"
             >
               <span>CLAIM YOUR PASS</span>
               <ArrowRight className="w-4 h-4" />

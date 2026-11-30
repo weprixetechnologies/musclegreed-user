@@ -31,7 +31,7 @@ export default function InfiniteMarquee() {
               {item.white}
             </span>
             <span className="mx-4 sm:mx-6 text-white/20 font-light">•</span>
-            <span className="text-[#FF1018] drop-shadow-[0_0_20px_rgba(255,16,24,0.35)]">
+            <span className="text-[var(--brand-primary,#FF1018)] drop-shadow-[0_0_20px_rgba(255,16,24,0.35)]">
               {item.red}
             </span>
             <span className="mx-4 sm:mx-6 text-white/20 font-light">•</span>

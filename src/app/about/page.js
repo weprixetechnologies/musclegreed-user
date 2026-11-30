@@ -77,8 +77,8 @@ export default function AboutPage() {
 
       {/* Atmospheric Ambient Lighting Background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-[10%] left-[10%] w-[650px] h-[650px] bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-[120px]" />
-        <div className="absolute top-[40%] right-[5%] w-[600px] h-[600px] bg-radial from-[#FF1018]/10 via-transparent to-transparent blur-[140px]" />
+        <div className="absolute -top-[10%] left-[10%] w-[650px] h-[650px] bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-[120px]" />
+        <div className="absolute top-[40%] right-[5%] w-[600px] h-[600px] bg-radial from-[var(--brand-primary,#FF1018)]/10 via-transparent to-transparent blur-[140px]" />
         <div className="absolute -bottom-[10%] left-[25%] w-[500px] h-[500px] bg-radial from-[#1e1e24]/40 via-transparent to-transparent blur-[110px]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
       </div>
@@ -87,8 +87,8 @@ export default function AboutPage() {
       <div className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 pb-20 sm:pb-28">
         {/* Page Hero */}
         <div className="relative w-full pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#FF1018] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[var(--brand-primary,#FF1018)] animate-pulse" />
             <span>THE MUSCLEGREED MANIFESTO</span>
           </div>
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
               <div className="text-[10px] sm:text-[11px] font-bold text-white/50 uppercase mt-0.5">Sq Ft Iron Floor</div>
             </div>
             <div className="p-4 rounded-[10px] bg-[#0c0c11] border border-white/10 text-center">
-              <div className="text-2xl sm:text-3xl font-black text-[#FF1018]">40,000+</div>
+              <div className="text-2xl sm:text-3xl font-black text-[var(--brand-primary,#FF1018)]">40,000+</div>
               <div className="text-[10px] sm:text-[11px] font-bold text-white/50 uppercase mt-0.5">Lbs Calibrated Steel</div>
             </div>
             <div className="p-4 rounded-[10px] bg-[#0c0c11] border border-white/10 text-center">
@@ -126,7 +126,7 @@ export default function AboutPage() {
         {/* Narrative Section: The Anti-Commercial Gym */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-12 p-6 sm:p-10 rounded-[16px] bg-[#0c0c11] border border-white/10">
           <div className="lg:col-span-7">
-            <span className="text-[10px] uppercase font-bold text-[#FF1018] tracking-widest block mb-2">
+            <span className="text-[10px] uppercase font-bold text-[var(--brand-primary,#FF1018)] tracking-widest block mb-2">
               WHY WE EXIST
             </span>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black uppercase tracking-[-0.04em] text-white mb-4">
@@ -144,7 +144,7 @@ export default function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-4">
               <Link
                 href="/services"
-                className="px-6 py-3 rounded-[6px] bg-[#FF1018] hover:bg-[#ff252d] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_8px_20px_rgba(255,16,24,0.35)] transition-all cursor-pointer"
+                className="px-6 py-3 rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_8px_20px_rgba(255,16,24,0.35)] transition-all cursor-pointer"
               >
                 <span>EXPLORE OUR SERVICES</span>
                 <ArrowRight className="w-4 h-4 stroke-[3]" />
@@ -167,7 +167,7 @@ export default function AboutPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
-                <div className="text-[10px] uppercase font-bold text-[#FF1018]">The Heavy Iron Pit</div>
+                <div className="text-[10px] uppercase font-bold text-[var(--brand-primary,#FF1018)]">The Heavy Iron Pit</div>
                 <div className="text-sm font-extrabold text-white">Eleiko Platforms &amp; Competition Racks</div>
               </div>
             </div>
@@ -177,7 +177,7 @@ export default function AboutPage() {
         {/* 3 Core Pillars */}
         <div className="my-16 sm:my-20">
           <div className="text-center mb-10">
-            <span className="text-[10px] uppercase font-bold text-[#FF1018] tracking-widest block mb-1">
+            <span className="text-[10px] uppercase font-bold text-[var(--brand-primary,#FF1018)] tracking-widest block mb-1">
               THE VALUES THAT SHAPE US
             </span>
             <h3 className="text-2xl sm:text-3xl font-black uppercase text-white tracking-[-0.04em]">
@@ -194,7 +194,7 @@ export default function AboutPage() {
                   className="p-6 sm:p-8 rounded-[14px] bg-[#0c0c11] border border-white/10 hover:border-white/25 transition-all flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-12 h-12 rounded-[10px] bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018] mb-4">
+                    <div className="w-12 h-12 rounded-[10px] bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)] mb-4">
                       <Icon className="w-6 h-6 stroke-[2]" />
                     </div>
                     <h4 className="text-base sm:text-lg font-black uppercase text-white mb-2">
@@ -213,7 +213,7 @@ export default function AboutPage() {
         {/* Master Coaches Section */}
         <div className="my-16 sm:my-20">
           <div className="text-center mb-10">
-            <span className="text-[10px] uppercase font-bold text-[#FF1018] tracking-widest block mb-1">
+            <span className="text-[10px] uppercase font-bold text-[var(--brand-primary,#FF1018)] tracking-widest block mb-1">
               WORLD-CLASS LEADERSHIP
             </span>
             <h3 className="text-2xl sm:text-3xl font-black uppercase text-white tracking-[-0.04em]">
@@ -225,7 +225,7 @@ export default function AboutPage() {
             {COACHES.map((coach, idx) => (
               <div
                 key={idx}
-                className="rounded-[12px] bg-[#0c0c11] border border-white/10 overflow-hidden flex flex-col hover:border-[#FF1018]/40 transition-all group"
+                className="rounded-[12px] bg-[#0c0c11] border border-white/10 overflow-hidden flex flex-col hover:border-[var(--brand-primary,#FF1018)]/40 transition-all group"
               >
                 <div className="relative aspect-square w-full overflow-hidden bg-black/60">
                   <img
@@ -234,7 +234,7 @@ export default function AboutPage() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-2.5 left-3 right-3 text-[10px] font-bold text-[#FF1018] uppercase">
+                  <div className="absolute bottom-2.5 left-3 right-3 text-[10px] font-bold text-[var(--brand-primary,#FF1018)] uppercase">
                     {coach.accolade}
                   </div>
                 </div>
@@ -258,8 +258,8 @@ export default function AboutPage() {
         </div>
 
         {/* Bottom CTA */}
-        <div className="mt-16 p-8 sm:p-12 rounded-[16px] bg-gradient-to-r from-[#14141c] via-[#0f0f14] to-[#14141c] border border-[#FF1018]/30 shadow-2xl text-center flex flex-col items-center">
-          <span className="text-[#FF1018] text-xs font-black uppercase tracking-widest mb-2 flex items-center gap-1.5">
+        <div className="mt-16 p-8 sm:p-12 rounded-[16px] bg-gradient-to-r from-[#14141c] via-[#0f0f14] to-[#14141c] border border-[var(--brand-primary,#FF1018)]/30 shadow-2xl text-center flex flex-col items-center">
+          <span className="text-[var(--brand-primary,#FF1018)] text-xs font-black uppercase tracking-widest mb-2 flex items-center gap-1.5">
             <Flame className="w-3.5 h-3.5 fill-current" />
             COME FEEL THE ATMOSPHERE
           </span>
@@ -271,7 +271,7 @@ export default function AboutPage() {
           </p>
           <Link
             href="/services"
-            className="px-8 py-3.5 rounded-[6px] bg-[#FF1018] hover:bg-[#ff252d] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.4)] cursor-pointer"
+            className="px-8 py-3.5 rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] text-white font-black text-xs uppercase tracking-wider flex items-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.4)] cursor-pointer"
           >
             <span>ENROL IN A SERVICE</span>
             <ArrowRight className="w-4 h-4 stroke-[3]" />
@@ -284,7 +284,7 @@ export default function AboutPage() {
         <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div className="flex items-center gap-2">
             <span className="text-white font-extrabold text-sm tracking-[-0.05em]">
-              MUSCLE<span className="text-[#FF1018]">GREED</span>
+              MUSCLE<span className="text-[var(--brand-primary,#FF1018)]">GREED</span>
             </span>
             <span>· Elite Athletic Facility</span>
           </div>
@@ -295,7 +295,7 @@ export default function AboutPage() {
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
             <Link href="/services" className="hover:text-white transition-colors">Services</Link>
             <Link href="/subscriptions" className="hover:text-white transition-colors">Subscriptions</Link>
-            <Link href="/about" className="text-[#FF1018] hover:text-white transition-colors">About</Link>
+            <Link href="/about" className="text-[var(--brand-primary,#FF1018)] hover:text-white transition-colors">About</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </div>
         </div>

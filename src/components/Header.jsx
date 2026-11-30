@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemberAuth } from "@/context/MemberAuthContext";
+import { useBranding } from "@/context/BrandingContext";
 import MemberLoginModal from "@/components/auth/MemberLoginModal";
 import { User, LogOut } from "lucide-react";
 
@@ -20,6 +21,7 @@ export default function Header({ isFixed = false, onLoginClick }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const { member, isLoggedIn, logoutMember } = useMemberAuth();
+  const { branding } = useBranding();
   const pathname = usePathname() || "/";
 
   const handleOpenLogin = () => {
@@ -49,9 +51,22 @@ export default function Header({ isFixed = false, onLoginClick }) {
       >
         <Link
           href="/"
-          className="text-black font-extrabold text-[17px] sm:text-[19px] md:text-[20px] tracking-[-0.06em] hover:opacity-90 transition-opacity"
+          className="flex items-center gap-2 hover:opacity-90 transition-opacity"
         >
-          MUSCLE<span className="font-black">GREED</span>
+          {branding?.logoUrl ? (
+            <img
+              src={branding.logoUrl}
+              alt={branding.logoText || "MuscleGreed"}
+              className="h-7 sm:h-8 md:h-9 w-auto max-w-[170px] object-contain"
+            />
+          ) : (
+            <span className="text-black font-extrabold text-[17px] sm:text-[19px] md:text-[20px] tracking-[-0.06em]">
+              {branding?.logoText || "MUSCLE"}
+              <span className="font-black text-brand-primary">
+                {branding?.logoHighlight || "GREED"}
+              </span>
+            </span>
+          )}
         </Link>
       </motion.div>
 
@@ -79,13 +94,13 @@ export default function Header({ isFixed = false, onLoginClick }) {
                   href={link.href}
                   className={`text-[10px] lg:text-[11px] font-bold tracking-[-0.06em] transition-colors duration-200 uppercase relative ${
                     isActive
-                      ? "text-[#FF1018]"
-                      : "text-[#181818] hover:text-[#FF1018]"
+                      ? "text-brand-primary font-black"
+                      : "text-[#181818] hover:text-brand-primary"
                   }`}
                 >
                   {link.name}
                   {isActive && (
-                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-[#FF1018] rounded-full" />
+                    <span className="absolute -bottom-1 left-0 right-0 h-[2px] bg-brand-primary rounded-full" />
                   )}
                 </Link>
               </motion.div>
@@ -100,7 +115,7 @@ export default function Header({ isFixed = false, onLoginClick }) {
               href="/dashboard"
               className="bg-[#0c0c10] text-white hover:bg-[#1a1a24] text-[10px] font-bold tracking-[-0.04em] uppercase px-3 py-1.5 rounded-[4px] h-[28px] flex items-center gap-1.5 transition-all shadow border border-black/10"
             >
-              <User className="w-3 h-3 text-[#FF1018]" />
+              <User className="w-3 h-3 text-brand-primary" />
               <span>DASHBOARD</span>
             </Link>
             <button
@@ -180,7 +195,7 @@ export default function Header({ isFixed = false, onLoginClick }) {
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
                   className={`text-[12px] font-bold uppercase tracking-[-0.06em] py-1 ${
-                    isActive ? "text-[#FF1018]" : "text-black"
+                    isActive ? "text-brand-primary" : "text-black hover:text-brand-primary"
                   }`}
                 >
                   {link.name}
@@ -194,7 +209,7 @@ export default function Header({ isFixed = false, onLoginClick }) {
                   onClick={() => setMobileMenuOpen(false)}
                   className="bg-black text-white text-[11px] font-bold uppercase py-2 px-3 rounded-[4px] flex items-center gap-1.5"
                 >
-                  <User className="w-3.5 h-3.5 text-[#FF1018]" />
+                  <User className="w-3.5 h-3.5 text-brand-primary" />
                   <span>MY DASHBOARD</span>
                 </Link>
                 <button

@@ -54,8 +54,8 @@ export default function ContactPage() {
 
       {/* Atmospheric Ambient Lighting Background */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-        <div className="absolute -top-[10%] left-[20%] w-[650px] h-[650px] bg-radial from-[#FF1018]/15 via-transparent to-transparent blur-[120px]" />
-        <div className="absolute top-[45%] -right-[10%] w-[600px] h-[600px] bg-radial from-[#FF1018]/10 via-transparent to-transparent blur-[140px]" />
+        <div className="absolute -top-[10%] left-[20%] w-[650px] h-[650px] bg-radial from-[var(--brand-primary,#FF1018)]/15 via-transparent to-transparent blur-[120px]" />
+        <div className="absolute top-[45%] -right-[10%] w-[600px] h-[600px] bg-radial from-[var(--brand-primary,#FF1018)]/10 via-transparent to-transparent blur-[140px]" />
         <div className="absolute -bottom-[10%] left-[10%] w-[500px] h-[500px] bg-radial from-[#1e1e24]/40 via-transparent to-transparent blur-[110px]" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
       </div>
@@ -64,8 +64,8 @@ export default function ContactPage() {
       <div className="relative z-10 w-full max-w-[1240px] mx-auto px-4 sm:px-6 md:px-8 pb-20 sm:pb-28">
         {/* Page Hero */}
         <div className="relative w-full pt-28 sm:pt-32 md:pt-36 pb-12 sm:pb-16 text-center flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#FF1018] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4">
+            <span className="w-2 h-2 rounded-full bg-[var(--brand-primary,#FF1018)] animate-pulse" />
             <span>DIRECT ATHLETE COMMUNICATIONS</span>
           </div>
 
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   key={idx}
                   className="p-5 rounded-[12px] bg-[#0c0c11] border border-white/10 hover:border-white/20 transition-all flex items-start gap-4"
                 >
-                  <div className="w-10 h-10 rounded-[8px] bg-[#FF1018]/15 border border-[#FF1018]/30 flex items-center justify-center text-[#FF1018] shrink-0">
+                  <div className="w-10 h-10 rounded-[8px] bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 flex items-center justify-center text-[var(--brand-primary,#FF1018)] shrink-0">
                     <Icon className="w-5 h-5 stroke-[2]" />
                   </div>
                   <div>
@@ -136,7 +136,7 @@ export default function ContactPage() {
 
             {/* Parking & Facility Note */}
             <div className="p-4 rounded-[10px] bg-[#121217] border border-white/5 flex items-start gap-3">
-              <Car className="w-5 h-5 text-[#FF1018] shrink-0 mt-0.5" />
+              <Car className="w-5 h-5 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
               <div className="text-[11px] text-white/70 leading-relaxed">
                 <strong className="text-white block font-bold mb-0.5">Visiting The Facility:</strong>
                 Athlete check-in is located immediately through the double glass doors. First-time visitors receive locker privileges and complimentary towels.
@@ -156,7 +156,7 @@ export default function ContactPage() {
         <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <div className="flex items-center gap-2">
             <span className="text-white font-extrabold text-sm tracking-[-0.05em]">
-              MUSCLE<span className="text-[#FF1018]">GREED</span>
+              MUSCLE<span className="text-[var(--brand-primary,#FF1018)]">GREED</span>
             </span>
             <span>· Elite Athletic Facility</span>
           </div>
@@ -168,7 +168,7 @@ export default function ContactPage() {
             <Link href="/services" className="hover:text-white transition-colors">Services</Link>
             <Link href="/subscriptions" className="hover:text-white transition-colors">Subscriptions</Link>
             <Link href="/about" className="hover:text-white transition-colors">About</Link>
-            <Link href="/contact" className="text-[#FF1018] hover:text-white transition-colors">Contact</Link>
+            <Link href="/contact" className="text-[var(--brand-primary,#FF1018)] hover:text-white transition-colors">Contact</Link>
           </div>
         </div>
       </footer>

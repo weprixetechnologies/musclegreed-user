@@ -79,12 +79,12 @@ export default function TestimonialsSection({ testimonials }) {
       className="relative w-full py-16 sm:py-20 md:py-24 bg-[#0a0a0c] overflow-hidden flex flex-col items-center justify-center select-none"
     >
       {/* Background ambient lighting */}
-      <div className="absolute inset-0 bg-radial from-[#FF1018]/5 via-transparent to-transparent pointer-events-none blur-3xl" />
+      <div className="absolute inset-0 bg-radial from-[var(--brand-primary,#FF1018)]/5 via-transparent to-transparent pointer-events-none blur-3xl" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
 
       {/* Header */}
       <div className="text-center mb-8 sm:mb-12 z-10 px-4">
-        <span className="text-[#FF1018] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-2 inline-block">
+        <span className="text-[var(--brand-primary,#FF1018)] text-xs sm:text-sm font-bold tracking-[0.2em] uppercase mb-2 inline-block">
           Testimonials
         </span>
         <h2 className="text-white font-black text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-[-0.06em] uppercase">

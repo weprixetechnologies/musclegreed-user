@@ -40,7 +40,7 @@ export default function ServiceCard({
               className="absolute -bottom-2 -right-2 w-[34px] h-[34px] rounded-full bg-white flex items-center justify-center border-[2.5px] border-[#0c0c0f] shadow-lg z-20 cursor-pointer"
             >
               <svg
-                className="w-3.5 h-3.5 text-[#FF1018]"
+                className="w-3.5 h-3.5 text-[var(--brand-primary,#FF1018)]"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -58,7 +58,7 @@ export default function ServiceCard({
         {/* Category Name Below Image */}
         <div className="mt-1.5 sm:mt-2">
           <Link href="/services">
-            <h3 className="text-white font-extrabold uppercase text-[12px] sm:text-[13px] tracking-[-0.05em] hover:text-[#FF1018] transition-colors cursor-pointer leading-tight">
+            <h3 className="text-white font-extrabold uppercase text-[12px] sm:text-[13px] tracking-[-0.05em] hover:text-[var(--brand-primary,#FF1018)] transition-colors cursor-pointer leading-tight">
               {title}
             </h3>
           </Link>
@@ -109,7 +109,7 @@ export default function ServiceCard({
             transition={{ type: "spring", stiffness: 450, damping: 25 }}
           >
             <motion.svg
-              className="w-4 h-4 sm:w-6 sm:h-6 text-[#FF1018]"
+              className="w-4 h-4 sm:w-6 sm:h-6 text-[var(--brand-primary,#FF1018)]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -132,7 +132,7 @@ export default function ServiceCard({
       {/* Category Name Below Image */}
       <div className="mt-2.5 sm:mt-4">
         <Link href="/services">
-          <h3 className="text-white font-extrabold uppercase text-[14px] sm:text-[17px] md:text-[19px] tracking-[-0.06em] hover:text-[#FF1018] transition-colors cursor-pointer">
+          <h3 className="text-white font-extrabold uppercase text-[14px] sm:text-[17px] md:text-[19px] tracking-[-0.06em] hover:text-[var(--brand-primary,#FF1018)] transition-colors cursor-pointer">
             {title}
           </h3>
         </Link>

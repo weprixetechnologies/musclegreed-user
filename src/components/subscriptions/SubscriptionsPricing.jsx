@@ -90,13 +90,13 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
         <button
           type="button"
           onClick={() => setIsRenewModalOpen(true)}
-          className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 hover:from-zinc-800 hover:to-zinc-700 text-white border border-[#FF1018]/40 hover:border-[#FF1018] shadow-[0_4px_25px_rgba(255,16,24,0.2)] transition-all cursor-pointer group"
+          className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-gradient-to-r from-zinc-900 via-zinc-800 to-zinc-900 hover:from-zinc-800 hover:to-zinc-700 text-white border border-[var(--brand-primary,#FF1018)]/40 hover:border-[var(--brand-primary,#FF1018)] shadow-[0_4px_25px_rgba(255,16,24,0.2)] transition-all cursor-pointer group"
         >
-          <RotateCcw className="w-4 h-4 text-[#FF1018] group-hover:rotate-180 transition-transform duration-500" />
+          <RotateCcw className="w-4 h-4 text-[var(--brand-primary,#FF1018)] group-hover:rotate-180 transition-transform duration-500" />
           <span className="text-xs font-black uppercase tracking-wider">
             RENEW MEMBER (ENTER MEMBERSHIP ID)
           </span>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#FF1018]/20 text-[#FF1018] font-bold font-mono">
+          <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-primary,#FF1018)]/20 text-[var(--brand-primary,#FF1018)] font-bold font-mono">
             INSTANT
           </span>
         </button>
@@ -105,7 +105,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
       {/* ================= 1. SERVICE SELECTOR TABS ================= */}
       <div className="mb-8">
         <div className="text-center mb-3">
-          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#FF1018]">
+          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[var(--brand-primary,#FF1018)]">
             SELECT TRAINING DISCIPLINE
           </span>
         </div>
@@ -125,7 +125,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
                 }}
                 className={`px-4 py-2.5 rounded-[8px] text-xs font-black uppercase tracking-wider transition-all cursor-pointer border ${
                   isSelected
-                    ? "bg-[#FF1018] text-white border-[#FF1018] shadow-[0_4px_20px_rgba(255,16,24,0.35)]"
+                    ? "bg-[var(--brand-primary,#FF1018)] text-white border-[var(--brand-primary,#FF1018)] shadow-[0_4px_20px_rgba(255,16,24,0.35)]"
                     : "bg-[#0d0d12] text-white/70 border-white/10 hover:border-white/30 hover:text-white"
                 }`}
               >
@@ -167,7 +167,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
                 onClick={() => setSelectedInterval(intv)}
                 className={`px-4 py-1.5 rounded-[7px] text-[11px] font-black uppercase tracking-wider transition-all cursor-pointer ${
                   selectedInterval === intv
-                    ? "bg-[#FF1018] text-white font-extrabold shadow-[0_4px_15px_rgba(255,16,24,0.4)]"
+                    ? "bg-[var(--brand-primary,#FF1018)] text-white font-extrabold shadow-[0_4px_15px_rgba(255,16,24,0.4)]"
                     : "text-white/60 hover:text-white"
                 }`}
               >
@@ -204,7 +204,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
                 transition={{ duration: 0.25 }}
                 className={`relative rounded-[16px] p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 border ${
                   isPopular
-                    ? "bg-gradient-to-b from-[#13131a] to-[#0c0c10] border-[#FF1018] shadow-[0_15px_45px_rgba(255,16,24,0.2)] md:-translate-y-2"
+                    ? "bg-gradient-to-b from-[#13131a] to-[#0c0c10] border-[var(--brand-primary,#FF1018)] shadow-[0_15px_45px_rgba(255,16,24,0.2)] md:-translate-y-2"
                     : "bg-[#0b0b0f] border-white/10 hover:border-white/20"
                 }`}
               >
@@ -214,7 +214,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
                     <span
                       className={`px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest shadow-md flex items-center gap-1.5 ${
                         isPopular
-                          ? "bg-[#FF1018] text-white shadow-[0_4px_15px_rgba(255,16,24,0.5)]"
+                          ? "bg-[var(--brand-primary,#FF1018)] text-white shadow-[0_4px_15px_rgba(255,16,24,0.5)]"
                           : "bg-white/15 text-white backdrop-blur border border-white/20"
                       }`}
                     >
@@ -324,7 +324,7 @@ export default function SubscriptionsPricing({ initialSubscriptions, initialServ
                   onClick={() => handleEnrollPlan(plan)}
                   className={`w-full py-3 sm:py-3.5 rounded-[8px] font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all cursor-pointer group shadow-lg mt-4 ${
                     isPopular
-                      ? "bg-[#FF1018] hover:bg-[#ff252d] active:scale-95 text-white shadow-[0_8px_25px_rgba(255,16,24,0.45)]"
+                      ? "bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] active:scale-95 text-white shadow-[0_8px_25px_rgba(255,16,24,0.45)]"
                       : "bg-white text-black hover:bg-white/90 active:scale-95"
                   }`}
                 >

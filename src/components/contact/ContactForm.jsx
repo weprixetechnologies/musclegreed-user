@@ -58,7 +58,7 @@ export default function ContactForm() {
   return (
     <div className="w-full rounded-[16px] bg-[#0c0c11] border border-white/10 p-6 sm:p-8 md:p-10 relative overflow-hidden">
       {/* Subtle top edge glow */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
       {!isSuccess ? (
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -76,7 +76,7 @@ export default function ContactForm() {
             <button
               type="button"
               onClick={handleAutoFill}
-              className="inline-flex items-center gap-1.5 self-start sm:self-auto text-[11px] font-bold uppercase tracking-wider text-[#FF1018] hover:text-[#ff3a42] bg-[#FF1018]/10 hover:bg-[#FF1018]/20 px-3 py-1.5 rounded-[5px] border border-[#FF1018]/30 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 self-start sm:self-auto text-[11px] font-bold uppercase tracking-wider text-[var(--brand-primary,#FF1018)] hover:text-[#ff3a42] bg-[var(--brand-primary,#FF1018)]/10 hover:bg-[var(--brand-primary,#FF1018)]/20 px-3 py-1.5 rounded-[5px] border border-[var(--brand-primary,#FF1018)]/30 transition-colors cursor-pointer"
             >
               <Zap className="w-3.5 h-3.5 fill-current" />
               <span>{autoFilled ? "✓ Auto-Filled!" : "⚡ Quick Auto-Fill"}</span>
@@ -113,7 +113,7 @@ export default function ContactForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-[11px] font-bold uppercase tracking-wider text-white/70 mb-1.5">
-                Full Name <span className="text-[#FF1018]">*</span>
+                Full Name <span className="text-[var(--brand-primary,#FF1018)]">*</span>
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-white/40">
@@ -125,7 +125,7 @@ export default function ContactForm() {
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Marcus Stone"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[#FF1018] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[var(--brand-primary,#FF1018)] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors"
                 />
               </div>
             </div>
@@ -143,7 +143,7 @@ export default function ContactForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="marcus@ironbreed.com"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[#FF1018] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[var(--brand-primary,#FF1018)] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors"
                 />
               </div>
             </div>
@@ -152,7 +152,7 @@ export default function ContactForm() {
           {/* Phone Number with Auto-fill styling */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-white/70 mb-1.5">
-              Phone Number <span className="text-[#FF1018]">*</span>
+              Phone Number <span className="text-[var(--brand-primary,#FF1018)]">*</span>
             </label>
             <div className="relative">
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-white/40">
@@ -168,7 +168,7 @@ export default function ContactForm() {
                 className={`w-full pl-9 pr-3 py-2.5 rounded-[6px] bg-[#141419] border ${
                   autoFilled
                     ? "border-emerald-500 bg-emerald-500/10"
-                    : "border-white/15 focus:border-[#FF1018]"
+                    : "border-white/15 focus:border-[var(--brand-primary,#FF1018)]"
                 } focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-all`}
               />
             </div>
@@ -187,7 +187,7 @@ export default function ContactForm() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Tell us what you want to achieve or when you'd like to visit..."
-              className="w-full p-3 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[#FF1018] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors resize-none"
+              className="w-full p-3 rounded-[6px] bg-[#141419] border border-white/15 focus:border-[var(--brand-primary,#FF1018)] focus:outline-none text-xs sm:text-sm text-white placeholder-white/30 transition-colors resize-none"
             />
           </div>
 
@@ -196,7 +196,7 @@ export default function ContactForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full h-[48px] rounded-[6px] bg-[#FF1018] hover:bg-[#ff252d] active:scale-[0.99] disabled:opacity-85 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.4)] transition-all cursor-pointer"
+              className="w-full h-[48px] rounded-[6px] bg-[var(--brand-primary,#FF1018)] hover:bg-[#ff252d] active:scale-[0.99] disabled:opacity-85 text-white font-black text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_8px_25px_rgba(255,16,24,0.4)] transition-all cursor-pointer"
             >
               {isSubmitting ? (
                 <div className="flex items-center gap-2.5">
@@ -242,7 +242,7 @@ export default function ContactForm() {
           <div className="w-full max-w-[420px] p-3.5 rounded-[8px] bg-[#141419] border border-white/10 text-left mb-6 text-xs text-white/80 space-y-2">
             <div className="flex justify-between">
               <span className="text-white/50">Contact Registered:</span>
-              <span className="font-bold text-[#FF1018]">{phone}</span>
+              <span className="font-bold text-[var(--brand-primary,#FF1018)]">{phone}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-white/50">Estimated Callback:</span>

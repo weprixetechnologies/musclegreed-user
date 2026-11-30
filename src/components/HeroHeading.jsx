@@ -26,7 +26,7 @@ export default function HeroHeading({ heading }) {
         transition={{ duration: 0.8, delay: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="text-white font-black uppercase text-[40px] sm:text-[50px] md:text-[56px] lg:text-[64px] xl:text-[72px] leading-[0.98] tracking-[-0.06em] flex items-center gap-[0.22em] mt-0.5 sm:mt-1"
       >
-        <span className="text-[#FF1018] drop-shadow-[0_0_24px_rgba(255,16,24,0.35)]">
+        <span className="text-brand-primary drop-shadow-[0_0_24px_var(--brand-primary-glow)]">
           {highlight}
         </span>
         {suffix && <span>{suffix}</span>}

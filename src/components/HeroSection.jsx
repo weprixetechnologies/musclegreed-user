@@ -43,7 +43,7 @@ export default function HeroSection({
         </picture>
 
         {/* Cinematic dark and red atmosphere overlays */}
-        <div className="absolute inset-0 bg-radial-at-bl from-[#FF1018]/25 via-transparent to-transparent pointer-events-none mix-blend-screen" />
+        <div className="absolute inset-0 bg-radial-at-bl from-[var(--brand-primary,#FF1018)]/25 via-transparent to-transparent pointer-events-none mix-blend-screen" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050508]/85 via-transparent to-[#050508]/60 pointer-events-none" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050508]/40 via-transparent to-[#050508]/50 pointer-events-none" />
       </motion.div>

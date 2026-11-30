@@ -11,9 +11,9 @@ export default function ServicesHero({ onEnrollClick }) {
         initial={{ opacity: 0, y: -10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4"
+        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] sm:text-xs font-black uppercase tracking-widest mb-4"
       >
-        <span className="w-2 h-2 rounded-full bg-[#FF1018] animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-[var(--brand-primary,#FF1018)] animate-pulse" />
         <span>FLAGSHIP DISCIPLINES &amp; PROGRAMS</span>
       </motion.div>
 
@@ -26,7 +26,7 @@ export default function ServicesHero({ onEnrollClick }) {
       >
         FORGE YOUR <span className="stroke-red-outline">DISCIPLINE</span>.
         <br />
-        MAXIMIZE <span className="text-[#FF1018]">RESULTS</span>.
+        MAXIMIZE <span className="text-[var(--brand-primary,#FF1018)]">RESULTS</span>.
       </motion.h1>
 
       {/* Subtitle */}
@@ -52,7 +52,7 @@ export default function ServicesHero({ onEnrollClick }) {
         </div>
 
         <div className="p-3 sm:p-4 rounded-[10px] bg-[#0c0c11] border border-white/10 flex flex-col items-center text-center">
-          <div className="text-xl sm:text-2xl font-black text-[#FF1018]">99.2%</div>
+          <div className="text-xl sm:text-2xl font-black text-[var(--brand-primary,#FF1018)]">99.2%</div>
           <div className="text-[10px] sm:text-[11px] font-bold text-white/50 uppercase mt-0.5">Goal Success Rate</div>
         </div>
 

@@ -96,7 +96,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
               className="relative w-full max-w-[440px] bg-gradient-to-b from-[#14141e] via-[#0c0c12] to-[#08080c] border border-white/15 rounded-3xl shadow-[0_25px_80px_rgba(0,0,0,0.95)] overflow-hidden z-10 text-white p-6 sm:p-8 my-auto"
             >
               {/* Top Edge Glow */}
-              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[#FF1018] to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-transparent via-[var(--brand-primary,#FF1018)] to-transparent" />
 
               {/* Close Button */}
               {!loading && (
@@ -110,7 +110,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
 
               {/* Header */}
               <div className="text-center mb-6 pt-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF1018]/15 border border-[#FF1018]/30 text-[#FF1018] text-[10px] font-black uppercase tracking-widest mb-3">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--brand-primary,#FF1018)]/15 border border-[var(--brand-primary,#FF1018)]/30 text-[var(--brand-primary,#FF1018)] text-[10px] font-black uppercase tracking-widest mb-3">
                   <Sparkles className="w-3 h-3" />
                   <span>ATHLETE PORTAL</span>
                 </div>
@@ -124,7 +124,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
 
               {error && (
                 <div className="mb-4 p-3 rounded-xl bg-red-950/60 border border-red-500/30 text-xs text-red-200 flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 text-[#FF1018] shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-[var(--brand-primary,#FF1018)] shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
@@ -142,7 +142,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
                       placeholder="+91 9876543210"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] focus:ring-1 focus:ring-[#FF1018]/40 transition-all font-mono"
+                      className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] focus:ring-1 focus:ring-[var(--brand-primary,#FF1018)]/40 transition-all font-mono"
                     />
                   </div>
                 </div>
@@ -159,7 +159,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
                       placeholder="••••••••"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[#FF1018] focus:ring-1 focus:ring-[#FF1018]/40 transition-all"
+                      className="w-full pl-10 pr-3 py-3 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-[var(--brand-primary,#FF1018)] focus:ring-1 focus:ring-[var(--brand-primary,#FF1018)]/40 transition-all"
                     />
                   </div>
                 </div>
@@ -167,7 +167,7 @@ export default function MemberLoginModal({ isOpen, onClose }) {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#FF1018] to-[#d60b13] hover:from-[#ff2b32] hover:to-[#FF1018] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 hover:scale-[1.02]"
+                  className="w-full py-3.5 rounded-xl bg-gradient-to-r from-[var(--brand-primary,#FF1018)] to-[#d60b13] hover:from-[#ff2b32] hover:to-[var(--brand-primary,#FF1018)] text-white text-xs font-black uppercase tracking-wider transition-all shadow-[0_4px_25px_rgba(255,16,24,0.4)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 hover:scale-[1.02]"
                 >
                   {loading ? (
                     <>

@@ -15,7 +15,7 @@ export default function ServicesFAQ() {
   return (
     <div className="w-full mt-16 sm:mt-20">
       <div className="text-center mb-8">
-        <div className="inline-flex items-center gap-1.5 text-xs uppercase font-extrabold text-[#FF1018] tracking-widest mb-1.5">
+        <div className="inline-flex items-center gap-1.5 text-xs uppercase font-extrabold text-[var(--brand-primary,#FF1018)] tracking-widest mb-1.5">
           <HelpCircle className="w-3.5 h-3.5" />
           <span>ENROLLMENT QUESTIONS</span>
         </div>
