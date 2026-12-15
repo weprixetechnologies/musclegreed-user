@@ -201,8 +201,11 @@ function MemberAttendanceContent() {
       },
       (geoErr) => {
         console.error("Geolocation error:", geoErr);
+        const isPolicyBlocked = String(geoErr?.message || "").toLowerCase().includes("permissions policy");
         setDirectPunchError(
-          "Location (GPS) permission is required to verify gym geofence. Please enable device location and retry."
+          isPolicyBlocked
+            ? "Geolocation is disabled by a Permissions-Policy header or embedded frame. Please open this page directly in your browser and ensure geolocation=(self) is permitted."
+            : "Location (GPS) permission is required to verify gym geofence. Please enable device location and retry."
         );
         setDirectPunching(false);
       },
