@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, Suspense, useMemo } from "react";
+import React, { useState, useEffect, useRef, Suspense, useMemo } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import { useMemberAuth } from "@/context/MemberAuthContext";
@@ -58,6 +58,7 @@ function MemberAttendanceContent() {
   const [directPunchResult, setDirectPunchResult] = useState(null);
   const [directPunchError, setDirectPunchError] = useState("");
   const [directGeoStatus, setDirectGeoStatus] = useState("");
+  const autoPunchedRef = useRef("");
 
   // History Tab
   const [historyTab, setHistoryTab] = useState("today"); // 'today' | 'history'
@@ -66,12 +67,16 @@ function MemberAttendanceContent() {
     process.env.NEXT_PUBLIC_API_URL ||
     "https://musclegreedbackend.weprixe.in/api";
 
-  // Fetch member attendance status when authenticated
+  // Fetch member attendance status & auto-punch if QR token is present when already logged in
   useEffect(() => {
     if (isLoggedIn && token) {
       fetchMyAttendance();
+      if (tokenParam && autoPunchedRef.current !== tokenParam && !directPunchResult) {
+        autoPunchedRef.current = tokenParam;
+        executeDirectPunch(tokenParam, token);
+      }
     }
-  }, [isLoggedIn, token]);
+  }, [isLoggedIn, token, tokenParam]);
 
   const fetchMyAttendance = async () => {
     setLoadingStatus(true);
@@ -296,28 +301,32 @@ function MemberAttendanceContent() {
                     Official QR Poster Token Detected
                   </h3>
                   <p className="text-xs text-amber-200/80 font-mono mt-0.5">
-                    Ready to record your gym check-in with verified geofencing.
+                    {isLoggedIn
+                      ? "Ready to record your gym check-in with verified geofencing."
+                      : "Sign in below once — your attendance will be recorded automatically right after."}
                   </p>
                 </div>
               </div>
 
-              <button
-                onClick={() => executeDirectPunch(tokenParam)}
-                disabled={directPunching}
-                className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
-              >
-                {directPunching ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
-                    <span>VERIFYING GPS & CHECKING IN...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>CHECK IN / CHECK OUT NOW</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
+              {isLoggedIn && (
+                <button
+                  onClick={() => executeDirectPunch(tokenParam)}
+                  disabled={directPunching}
+                  className="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-black text-xs uppercase tracking-wider transition-all cursor-pointer flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
+                >
+                  {directPunching ? (
+                    <>
+                      <div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" />
+                      <span>VERIFYING GPS & CHECKING IN...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>CHECK IN / CHECK OUT NOW</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              )}
             </div>
 
             {directGeoStatus && (
