@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ShopClient from "@/components/shop/ShopClient";
@@ -26,9 +27,36 @@ async function loadInitialShop() {
   }
 }
 
-export default async function ShopPage() {
+async function ShopContent() {
   const { bootstrap, products } = await loadInitialShop();
+  return <ShopClient initialProducts={products} initialBootstrap={bootstrap} />;
+}
 
+function ShopFallback() {
+  return (
+    <div className="pt-32 sm:pt-36 pb-16 space-y-8 animate-pulse">
+      <div className="flex flex-col items-center gap-4">
+        <div className="h-6 w-48 rounded-full bg-white/10" />
+        <div className="h-12 w-full max-w-xl rounded-xl bg-white/10" />
+        <div className="h-4 w-full max-w-md rounded bg-white/5" />
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="rounded-2xl bg-[#0e0e16] border border-white/10 overflow-hidden">
+            <div className="aspect-[4/3] bg-white/5" />
+            <div className="p-4 space-y-3">
+              <div className="h-4 w-3/4 rounded bg-white/10" />
+              <div className="h-3 w-full rounded bg-white/5" />
+              <div className="h-9 w-full rounded-xl bg-white/10" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ShopPage() {
   return (
     <main className="relative min-h-screen w-full bg-[#050508] text-white overflow-x-clip">
       <Header isFixed={true} />
@@ -41,7 +69,9 @@ export default async function ShopPage() {
       </div>
 
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-4 sm:px-6 md:px-8 pb-20 sm:pb-24">
-        <ShopClient initialProducts={products} initialBootstrap={bootstrap} />
+        <Suspense fallback={<ShopFallback />}>
+          <ShopContent />
+        </Suspense>
       </div>
 
       <Footer />
