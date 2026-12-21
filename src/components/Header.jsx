@@ -6,11 +6,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemberAuth } from "@/context/MemberAuthContext";
 import { useBranding } from "@/context/BrandingContext";
+import { useCart } from "@/context/CartContext";
 import MemberLoginModal from "@/components/auth/MemberLoginModal";
-import { User, LogOut } from "lucide-react";
+import { User, LogOut, ShoppingBag } from "lucide-react";
 
 const NAV_ITEMS = [
   { name: "HOME", href: "/" },
+  { name: "SHOP", href: "/shop" },
   { name: "SERVICES", href: "/services" },
   { name: "SUBSCRIPTIONS", href: "/subscriptions" },
   { name: "ABOUT US", href: "/about" },
@@ -22,6 +24,7 @@ export default function Header({ isFixed = false, onLoginClick }) {
   const [loginModalOpen, setLoginModalOpen] = useState(false);
   const { member, isLoggedIn, logoutMember } = useMemberAuth();
   const { branding } = useBranding();
+  const { totalItems, setIsDrawerOpen } = useCart();
   const pathname = usePathname() || "/";
 
   const handleOpenLogin = () => {
@@ -108,6 +111,21 @@ export default function Header({ isFixed = false, onLoginClick }) {
           })}
         </nav>
 
+        {/* Cart Button */}
+        <button
+          type="button"
+          onClick={() => setIsDrawerOpen(true)}
+          aria-label={`Open shopping cart (${totalItems} items)`}
+          className="relative p-1.5 rounded-[5px] bg-zinc-100 hover:bg-zinc-200 text-black transition-colors flex items-center gap-1.5 cursor-pointer"
+        >
+          <ShoppingBag className="w-4 h-4" />
+          {totalItems > 0 && (
+            <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-brand-primary text-white text-[9px] font-black flex items-center justify-center leading-none">
+              {totalItems > 99 ? "99+" : totalItems}
+            </span>
+          )}
+        </button>
+
         {/* Login or User Dashboard Button */}
         {isLoggedIn ? (
           <div className="flex items-center gap-2">
@@ -141,8 +159,21 @@ export default function Header({ isFixed = false, onLoginClick }) {
         )}
       </div>
 
-      {/* Mobile Menu Hamburger */}
-      <div className="flex md:hidden items-center gap-2">
+      {/* Mobile Cart + Menu Hamburger */}
+      <div className="flex md:hidden items-center gap-1.5">
+        <button
+          type="button"
+          onClick={() => setIsDrawerOpen(true)}
+          aria-label={`Open shopping cart (${totalItems} items)`}
+          className="relative p-1.5 rounded-[5px] bg-zinc-100 text-black cursor-pointer"
+        >
+          <ShoppingBag className="w-4 h-4" />
+          {totalItems > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-full bg-brand-primary text-white text-[9px] font-black flex items-center justify-center leading-none">
+              {totalItems}
+            </span>
+          )}
+        </button>
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle Navigation Menu"

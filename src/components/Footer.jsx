@@ -103,6 +103,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/shop" className="hover:text-brand-primary transition-colors flex items-center gap-1 group">
+                  <span>Gym Shop &amp; Gear</span>
+                  <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              </li>
+              <li>
                 <Link href="/services" className="hover:text-brand-primary transition-colors flex items-center gap-1 group">
                   <span>Services &amp; Programs</span>
                   <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />

@@ -2,6 +2,9 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { MemberAuthProvider } from "@/context/MemberAuthContext";
 import { BrandingProvider } from "@/context/BrandingContext";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/shop/CartDrawer";
+import QuickCheckoutModal from "@/components/shop/QuickCheckoutModal";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -27,7 +30,13 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${montserrat.variable} h-full antialiased`}>
       <body className="min-h-full bg-[#050508] text-white overflow-x-clip">
         <BrandingProvider>
-          <MemberAuthProvider>{children}</MemberAuthProvider>
+          <MemberAuthProvider>
+            <CartProvider>
+              {children}
+              <CartDrawer />
+              <QuickCheckoutModal />
+            </CartProvider>
+          </MemberAuthProvider>
         </BrandingProvider>
       </body>
     </html>
